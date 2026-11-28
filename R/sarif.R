@@ -39,7 +39,7 @@ export_statci_sarif <- function(lint,
     rlang::abort("`lint` must be a `statci_lint` or `statci_report` object.")
   }
 
-  pkg_ver <- tool_version %||% tryCatch(as.character(utils::packageVersion("statci")), error = function(e) "0.5.1")
+  pkg_ver <- tool_version %||% tryCatch(as.character(utils::packageVersion("statci")), error = function(e) "0.6.0")
   sev_to_sarif <- function(s) {
     switch(tolower(as.character(s)), error = "error", warning = "warning", info = "note", "warning")
   }

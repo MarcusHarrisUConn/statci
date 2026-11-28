@@ -27,7 +27,7 @@ navbar:
           href: statci-manual.pdf
 
 home:
-  title: "statci: Statistical CI/CD, Calibration Fuzzing & Manuscript Auditing"
+  title: "statci: Statistical Verification, Calibration, and Manuscript Auditing"
   description: >
     Automated statistical CI/CD for R: 20-rule AST methodological linter with
     incremental Git-diff PR linting and SARIF 2.1.0 export, Simulation-Based

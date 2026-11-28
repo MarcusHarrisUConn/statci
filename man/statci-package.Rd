@@ -4,7 +4,7 @@
 \name{statci-package}
 \alias{statci}
 \alias{statci-package}
-\title{statci: Statistical CI/CD, Calibration Fuzzing, and Manuscript Auditing}
+\title{statci: Statistical Verification, Calibration, and Manuscript Auditing}
 \description{
 Automated continuous integration and verification tools for statistical R
 pipelines, methods packages, and Quarto/RMarkdown/LaTeX manuscripts.

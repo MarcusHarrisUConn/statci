@@ -1,4 +1,4 @@
-#' statci: Statistical CI/CD, Calibration Fuzzing, and Manuscript Auditing
+#' statci: Statistical Verification, Calibration, and Manuscript Auditing
 #'
 #' Automated continuous integration and verification tools for statistical R
 #' pipelines, methods packages, and Quarto/RMarkdown/LaTeX manuscripts.

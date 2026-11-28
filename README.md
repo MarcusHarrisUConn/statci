@@ -1,6 +1,12 @@
-# statci
+# statci <a href="https://marcusharrisphd.com/statci/"><img src="man/figures/logo.png" align="right" height="139" alt="statci hex logo" /></a>
 
-> **Automated statistical CI/CD for R:** 20-rule AST methodological linter with incremental Git-diff PR linting & SARIF 2.1.0 export, Simulation-Based Calibration (SBC) & power-curve fuzzing, parallel RNG invariance testing, Quarto/RMarkdown/LaTeX manuscript auditing, adversarial sensitivity, and multiverse specification-curve robustness suites.
+<!-- badges: start -->
+[![R-CMD-check](https://github.com/MarcusHarrisUConn/statci/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/MarcusHarrisUConn/statci/actions/workflows/R-CMD-check.yaml)
+[![pkgdown](https://github.com/MarcusHarrisUConn/statci/actions/workflows/pkgdown.yaml/badge.svg)](https://github.com/MarcusHarrisUConn/statci/actions/workflows/pkgdown.yaml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-264653.svg)](https://marcusharrisphd.com/statci/LICENSE-text.html)
+<!-- badges: end -->
+
+> **Automated statistical verification and CI/CD for R:** 20-rule AST methodological linter with incremental Git-diff PR linting & SARIF 2.1.0 export, Simulation-Based Calibration (SBC) & power-curve fuzzing, parallel RNG invariance testing, Quarto/RMarkdown/LaTeX manuscript auditing, adversarial sensitivity, and multiverse specification-curve robustness suites.
 
 **Documentation:** [https://marcusharrisphd.com/statci/](https://marcusharrisphd.com/statci/)
 
@@ -153,6 +159,19 @@ use_statci_github_action(lint_paths = c("R", "analysis"), upload_sarif = TRUE)
 - `vignette("multiverse-and-pr-diffs", package = "statci")` — Multiverse specification curves (`audit_multiverse()`), incremental PR diff linting (`stat_lint_diff()`), and data-integrity AST rules.
 - `vignette("github-actions-ci", package = "statci")` — `.statci.yml` config, `statci_audit_project()`, SARIF 2.1.0, and GitHub Actions.
 - See [ARCHITECTURE.md](ARCHITECTURE.md) and [SECURITY.md](SECURITY.md) for architecture and security details.
+
+## Quantitative Research Suite
+
+`statci` is part of an integrated six-package open-source R suite for rigorous, reproducible, and secure quantitative workflows:
+
+| Package | Focus | Documentation |
+|---|---|---|
+| [`specshiny`](https://marcusharrisphd.com/specshiny/) | Declarative specification-driven Shiny app compilation, contract validation, and reproducible UI bundles | [marcusharrisphd.com/specshiny](https://marcusharrisphd.com/specshiny/) |
+| [`airgapllm`](https://marcusharrisphd.com/airgapllm/) | Air-gapped local LLM execution with PII scrubbing, HIPAA/FERPA guardrails, and IRB compliance packets | [marcusharrisphd.com/airgapllm](https://marcusharrisphd.com/airgapllm/) |
+| [`llmmetric`](https://marcusharrisphd.com/llmmetric/) | Psychometric reliability, Prediction-Powered Inference (PPI), and calibration for LLM-coded annotations | [marcusharrisphd.com/llmmetric](https://marcusharrisphd.com/llmmetric/) |
+| [**`statci`**](https://marcusharrisphd.com/statci/) | **AST statistical linting, estimator & SBC calibration fuzzing, manuscript auditing, and multiverse robustness** | [**marcusharrisphd.com/statci**](https://marcusharrisphd.com/statci/) |
+| [`slurmpilot`](https://marcusharrisphd.com/slurmpilot/) | Reproducible Slurm HPC simulation orchestration, array chunking, checkpointing, and container handoff | [marcusharrisphd.com/slurmpilot](https://marcusharrisphd.com/slurmpilot/) |
+| [`rcapsule`](https://marcusharrisphd.com/rcapsule/) | Deterministic research capsules, Docker/Apptainer container compilation, SBOM export, and sandbox replay | [marcusharrisphd.com/rcapsule](https://marcusharrisphd.com/rcapsule/) |
 
 ## License
 
