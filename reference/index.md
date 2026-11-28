@@ -142,7 +142,7 @@ generate hardened GitHub Actions workflows.
 
 - [`statci`](https://marcusharrisphd.com/statci/reference/statci-package.md)
   [`statci-package`](https://marcusharrisphd.com/statci/reference/statci-package.md)
-  : statci: Statistical CI/CD, Calibration Fuzzing, and Manuscript
+  : statci: Statistical Verification, Calibration, and Manuscript
   Auditing
 - [`reexports`](https://marcusharrisphd.com/statci/reference/reexports.md)
   [`as_tibble`](https://marcusharrisphd.com/statci/reference/reexports.md)

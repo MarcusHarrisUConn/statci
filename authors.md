@@ -9,14 +9,14 @@
 Source:
 [`inst/CITATION`](https://github.com/MarcusHarrisUConn/statci/blob/main/inst/CITATION)
 
-Harris M (2026). *statci: Statistical CI/CD, Calibration Fuzzing, and
-Manuscript Auditing*. R package version 0.5.1,
+Harris M (2026). *statci: Statistical Verification, Calibration, and
+Manuscript Auditing*. R package version 0.6.0,
 <https://marcusharrisphd.com/statci/>.
 
     @Manual{,
-      title = {statci: Statistical CI/CD, Calibration Fuzzing, and Manuscript Auditing},
+      title = {statci: Statistical Verification, Calibration, and Manuscript Auditing},
       author = {Marcus Harris},
       year = {2026},
-      note = {R package version 0.5.1},
+      note = {R package version 0.6.0},
       url = {https://marcusharrisphd.com/statci/},
     }

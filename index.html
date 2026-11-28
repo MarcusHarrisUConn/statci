@@ -4,7 +4,12 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>statci: Statistical CI/CD, Calibration Fuzzing &amp; Manuscript Auditing • statci</title>
+<title>statci: Statistical Verification, Calibration, and Manuscript Auditing • statci</title>
+<!-- favicons --><link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
+<link rel="icon" type="”image/svg+xml”" href="favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" sizes="any" href="favicon.ico">
+<link rel="manifest" href="site.webmanifest">
 <script src="deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/Source_Sans_Pro-0.5.0/font.css" rel="stylesheet">
@@ -12,11 +17,12 @@
 <link href="deps/Source_Serif_4-0.5.0/font.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="statci: Statistical CI/CD, Calibration Fuzzing &amp; Manuscript Auditing">
+<script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="statci: Statistical Verification, Calibration, and Manuscript Auditing">
 <meta name="description" content="Automated statistical CI/CD for R: 20-rule AST methodological linter with incremental Git-diff PR linting and SARIF 2.1.0 export, Simulation-Based Calibration (SBC) and power-curve fuzzing, parallel RNG invariance testing, Quarto/RMarkdown/LaTeX manuscript auditing, adversarial sensitivity, and multiverse specification-curve robustness suites.
 ">
 <meta property="og:description" content="Automated statistical CI/CD for R: 20-rule AST methodological linter with incremental Git-diff PR linting and SARIF 2.1.0 export, Simulation-Based Calibration (SBC) and power-curve fuzzing, parallel RNG invariance testing, Quarto/RMarkdown/LaTeX manuscript auditing, adversarial sensitivity, and multiverse specification-curve robustness suites.
 ">
+<meta property="og:image" content="https://marcusharrisphd.com/statci/logo.png">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -26,7 +32,7 @@
 
     <a class="navbar-brand me-2" href="index.html">statci</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -68,10 +74,15 @@
 </nav><div class="container template-home">
 <div class="row">
   <main id="main" class="col-md-9"><div class="section level1">
-<div class="page-header"><h1 id="statci">statci<a class="anchor" aria-label="anchor" href="#statci"></a>
-</h1></div>
+<div class="page-header">
+<img src="logo.png" class="logo" alt=""><h1 id="statci-">statci 
+<a class="anchor" aria-label="anchor" href="#statci-"></a>
+</h1>
+</div>
+<!-- badges: start -->
+
 <blockquote>
-<p><strong>Automated statistical CI/CD for R:</strong> 20-rule AST methodological linter with incremental Git-diff PR linting &amp; SARIF 2.1.0 export, Simulation-Based Calibration (SBC) &amp; power-curve fuzzing, parallel RNG invariance testing, Quarto/RMarkdown/LaTeX manuscript auditing, adversarial sensitivity, and multiverse specification-curve robustness suites.</p>
+<p><strong>Automated statistical verification and CI/CD for R:</strong> 20-rule AST methodological linter with incremental Git-diff PR linting &amp; SARIF 2.1.0 export, Simulation-Based Calibration (SBC) &amp; power-curve fuzzing, parallel RNG invariance testing, Quarto/RMarkdown/LaTeX manuscript auditing, adversarial sensitivity, and multiverse specification-curve robustness suites.</p>
 </blockquote>
 <p><strong>Documentation:</strong> <a href="https://marcusharrisphd.com/statci/">https://marcusharrisphd.com/statci/</a></p>
 <div class="section level2">
@@ -338,6 +349,55 @@
 </ul>
 </div>
 <div class="section level2">
+<h2 id="quantitative-research-suite">Quantitative Research Suite<a class="anchor" aria-label="anchor" href="#quantitative-research-suite"></a>
+</h2>
+<p><code>statci</code> is part of an integrated six-package open-source R suite for rigorous, reproducible, and secure quantitative workflows:</p>
+<table class="table">
+<colgroup>
+<col width="33%">
+<col width="33%">
+<col width="33%">
+</colgroup>
+<thead><tr>
+<th>Package</th>
+<th>Focus</th>
+<th>Documentation</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><a href="https://marcusharrisphd.com/specshiny/" class="external-link"><code>specshiny</code></a></td>
+<td>Declarative specification-driven Shiny app compilation, contract validation, and reproducible UI bundles</td>
+<td><a href="https://marcusharrisphd.com/specshiny/" class="external-link">marcusharrisphd.com/specshiny</a></td>
+</tr>
+<tr>
+<td><a href="https://marcusharrisphd.com/airgapllm/" class="external-link"><code>airgapllm</code></a></td>
+<td>Air-gapped local LLM execution with PII scrubbing, HIPAA/FERPA guardrails, and IRB compliance packets</td>
+<td><a href="https://marcusharrisphd.com/airgapllm/" class="external-link">marcusharrisphd.com/airgapllm</a></td>
+</tr>
+<tr>
+<td><a href="https://marcusharrisphd.com/llmmetric/" class="external-link"><code>llmmetric</code></a></td>
+<td>Psychometric reliability, Prediction-Powered Inference (PPI), and calibration for LLM-coded annotations</td>
+<td><a href="https://marcusharrisphd.com/llmmetric/" class="external-link">marcusharrisphd.com/llmmetric</a></td>
+</tr>
+<tr>
+<td><a href="https://marcusharrisphd.com/statci/"><strong><code>statci</code></strong></a></td>
+<td><strong>AST statistical linting, estimator &amp; SBC calibration fuzzing, manuscript auditing, and multiverse robustness</strong></td>
+<td><a href="https://marcusharrisphd.com/statci/"><strong>marcusharrisphd.com/statci</strong></a></td>
+</tr>
+<tr>
+<td><a href="https://marcusharrisphd.com/slurmpilot/" class="external-link"><code>slurmpilot</code></a></td>
+<td>Reproducible Slurm HPC simulation orchestration, array chunking, checkpointing, and container handoff</td>
+<td><a href="https://marcusharrisphd.com/slurmpilot/" class="external-link">marcusharrisphd.com/slurmpilot</a></td>
+</tr>
+<tr>
+<td><a href="https://marcusharrisphd.com/rcapsule/" class="external-link"><code>rcapsule</code></a></td>
+<td>Deterministic research capsules, Docker/Apptainer container compilation, SBOM export, and sandbox replay</td>
+<td><a href="https://marcusharrisphd.com/rcapsule/" class="external-link">marcusharrisphd.com/rcapsule</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="section level2">
 <h2 id="license">License<a class="anchor" aria-label="anchor" href="#license"></a>
 </h2>
 <p>MIT © Marcus Harris</p>
@@ -374,7 +434,14 @@
 </ul>
 </div>
 
-
+<div class="dev-status">
+<h2 data-toc-skip>Dev status</h2>
+<ul class="list-unstyled">
+<li><a href="https://github.com/MarcusHarrisUConn/statci/actions/workflows/R-CMD-check.yaml" class="external-link"><img src="https://github.com/MarcusHarrisUConn/statci/actions/workflows/R-CMD-check.yaml/badge.svg" alt="R-CMD-check"></a></li>
+<li><a href="https://github.com/MarcusHarrisUConn/statci/actions/workflows/pkgdown.yaml" class="external-link"><img src="https://github.com/MarcusHarrisUConn/statci/actions/workflows/pkgdown.yaml/badge.svg" alt="pkgdown"></a></li>
+<li><a href="https://marcusharrisphd.com/statci/LICENSE-text.html"><img src="https://img.shields.io/badge/License-MIT-264653.svg" alt="License: MIT"></a></li>
+</ul>
+</div>
 
   </aside>
 </div>

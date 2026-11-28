@@ -1,5 +1,21 @@
 # Changelog
 
+## statci 0.6.0
+
+### Documentation, Branding & CRAN Submission Polish
+
+- Added bespoke package hex logo (`man/figures/logo.png`), live
+  `R-CMD-check`, `pkgdown`, and MIT license badges, and a Quantitative
+  Research Suite cross-link table in `README.md`.
+- Upgraded `.github/workflows/pkgdown.yaml` to install TinyTeX
+  (`r-lib/actions/setup-tinytex@v2`) and compile both
+  `docs/statci-manual.pdf` and `docs/statci-guide.pdf` with fail-fast
+  verification before GitHub Pages deployment.
+- Refined `DESCRIPTION` metadata for CRAN review: eliminated acronyms
+  from `Title`, added explicit author/year citation formatting for
+  Clopper & Pearson (1934) in `Description`, and removed unused
+  `spelling` from `Suggests`.
+
 ## statci 0.5.1
 
 ### Cross-Platform CI & Windows Path Hardening

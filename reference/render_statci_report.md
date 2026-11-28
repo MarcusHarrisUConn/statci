@@ -57,7 +57,7 @@ md <- render_statci_report(rep, format = "markdown")
 cat(md)
 #> # statci Statistical CI/CD Audit Report
 #> 
-#> **Overall Status:** **FAIL** | **Generated:** 2026-11-24 21:43:32 UTC | **statci:** v0.5.1
+#> **Overall Status:** **FAIL** | **Generated:** 2026-11-28 20:11:45 UTC | **statci:** v0.6.0
 #> 
 #> ## Executive Summary
 #> 
