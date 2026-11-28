@@ -287,7 +287,7 @@ md_summary <- render_statci_report(rep, format = "markdown")
 cat(substr(md_summary, 1, 600), "...\n")
 #> # Study Replication Audit
 #> 
-#> **Overall Status:** **FAIL** | **Generated:** 2026-11-28 20:11:52 UTC | **statci:** v0.6.0
+#> **Overall Status:** **FAIL** | **Generated:** 2026-11-28 20:40:37 UTC | **statci:** v0.6.0
 #> 
 #> ## Executive Summary
 #> 
