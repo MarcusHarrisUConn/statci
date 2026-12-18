@@ -1,9 +1,9 @@
-# Audit a Quarto, RMarkdown, or LaTeX manuscript against saved R model objects
+# Audit a Quarto, R Markdown, or LaTeX manuscript against saved R model objects
 
 Parses inline prose and Markdown/LaTeX tables in `.qmd`, `.Rmd`, `.md`,
-or `.tex` manuscripts—covering point estimates, standard errors,
+or `.tex` manuscripts (covering point estimates, standard errors,
 p-values, confidence intervals, test statistics (`t`, `z`, `F`, `chi2`,
-`r`), odds ratios (`OR`), sample sizes (`N`), \\R^2\\, and AIC/BIC—and
+`r`), odds ratios (`OR`), sample sizes (`N`), \\R^2\\, and AIC/BIC) and
 cross-checks them against fitted R model objects (`lm`, `glm`,
 `lmerMod`, `htest`, or tidy summary data frames). Also performs
 **internal arithmetic cross-checking** (verifying that reported `t`/`z`
@@ -93,11 +93,13 @@ Supports explicit annotations for zero-ambiguity binding:
 
 ``` r
 fit <- lm(mpg ~ wt, data = mtcars)
-txt <- paste0(
-  "<!-- statci: model=fit term=wt -->\n",
-  "Weight predicted MPG (b = ", round(coef(fit)["wt"], 2),
-  ", N = ", nobs(fit), ").\n"
-)
-audit_manuscript_text(txt, models = list(fit = fit))
-#> [PASS] statci Manuscript Audit (<text>): 2 claim(s) | 2 pass, 0 warn, 0 fail
+tmp <- tempfile(fileext = ".qmd")
+writeLines(c(
+  "<!-- statci: model=fit term=wt -->",
+  paste0("Weight predicted MPG (b = ", round(coef(fit)["wt"], 2), ", N = ", nobs(fit), ").")
+), tmp)
+audit_manuscript(tmp, models = list(fit = fit))
+#> [PASS] statci Manuscript Audit (file1adaa9d4610.qmd): 2 claim(s) | 2 pass, 0
+#> warn, 0 fail
+unlink(tmp)
 ```

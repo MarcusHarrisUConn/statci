@@ -5,8 +5,8 @@ challenges:
 
 1.  **Analytical fragility (“garden of forking paths”)**: A focal effect
     may depend heavily on seemingly arbitrary researcher degrees of
-    freedom—outlier trimming rules, covariate sets, missing-data
-    handling, or predictor transformations.
+    freedom, such as outlier trimming rules, covariate sets,
+    missing-data handling, or predictor transformations.
 2.  **Legacy repository adoption**: Adding a strict 20-rule statistical
     linter to a multi-year research repository can flood pull requests
     with hundreds of untouched legacy findings unless linting is scoped

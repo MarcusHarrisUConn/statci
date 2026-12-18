@@ -84,8 +84,8 @@
     
     
 <p><code>statci</code> brings software-engineering-grade continuous
-integration to statistical R pipelines and Quarto/RMarkdown manuscripts.
-This vignette walks through:</p>
+integration to statistical R pipelines and Quarto/R Markdown
+manuscripts. This vignette walks through:</p>
 <ol style="list-style-type: decimal">
 <li>Auditing R scripts and Quarto documents with the AST-based
 statistical linter.</li>
@@ -175,10 +175,10 @@ a small analysis script with several silent methodological flaws:</p>
 <span><span class="co">#&gt; `FALSE`. `T`/`F` can be overwritten by variables and silently corrupt</span></span>
 <span><span class="co">#&gt; statistical arguments.</span></span></code></pre></div>
 <p>Notice how <code>statci</code> pinpoints each distinct statistical
-hazard—hardcoded personal paths, unseeded stochasticity, preprocessing
+hazard (hardcoded personal paths, unseeded stochasticity, preprocessing
 before data splitting, uncentered multilevel interactions, missing
 convergence/singularity checks, unadjusted multiple testing, and mutable
-<code>F</code> instead of <code>FALSE</code>—with exact line and column
+<code>F</code> instead of <code>FALSE</code>) with exact line and column
 coordinates.</p>
 <div class="section level3">
 <h3 id="exact-line-mapping-and-cross-chunk-scope-in-quarto--qmd">Exact Line Mapping and Cross-Chunk Scope in Quarto
@@ -311,8 +311,8 @@ rules.</p>
 <span><span class="co">#&gt; `-0.3259` (sign_flip)</span></span>
 <span><span class="co">#&gt; <span style="color: #BB0000;">[FAIL]</span> line 9 (primary n): reported `= 160` vs actual `150.0000`</span></span>
 <span><span class="co">#&gt; (stale_sample_size)</span></span></code></pre></div>
-<p>Every verified claim—including passing rounded matches, sign flips,
-and stale sample sizes—is returned in
+<p>Every verified claim (including passing rounded matches, sign flips,
+and stale sample sizes) is returned in
 <code>as_tibble(ms_audit)</code>:</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://tibble.tidyverse.org/reference/as_tibble.html" class="external-link">as_tibble</a></span><span class="op">(</span><span class="va">ms_audit</span><span class="op">)</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"line"</span>, <span class="st">"term"</span>, <span class="st">"metric"</span>, <span class="st">"reported_raw"</span>, <span class="st">"actual"</span>, <span class="st">"issue_type"</span>, <span class="st">"status"</span><span class="op">)</span><span class="op">]</span></span>
@@ -352,7 +352,7 @@ Markdown summaries, and enforce automated pass/warn/fail gates:</p>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/substr.html" class="external-link">substr</a></span><span class="op">(</span><span class="va">md_summary</span>, <span class="fl">1</span>, <span class="fl">600</span><span class="op">)</span>, <span class="st">"...\n"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; # Study Replication Audit</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; **Overall Status:** **FAIL** | **Generated:** 2026-11-28 20:40:37 UTC | **statci:** v0.6.0</span></span>
+<span><span class="co">#&gt; **Overall Status:** **FAIL** | **Generated:** 2026-12-18 16:36:25 UTC | **statci:** v0.6.0</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ## Executive Summary</span></span>
 <span><span class="co">#&gt; </span></span>

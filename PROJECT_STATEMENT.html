@@ -45,30 +45,30 @@
     </div>
 
 <div class="section level2">
-<h2 id="project-6-statci--statistical-cicd-calibration-fuzzing--manuscript-auditor">Project 6: <code>statci</code> — Statistical CI/CD, Calibration Fuzzing &amp; Manuscript Auditor<a class="anchor" aria-label="anchor" href="#project-6-statci--statistical-cicd-calibration-fuzzing--manuscript-auditor"></a></h2>
+<h2 id="project-6-statci-statistical-cicd-calibration-fuzzing--manuscript-auditor">Project 6: <code>statci</code>: Statistical CI/CD, Calibration Fuzzing &amp; Manuscript Auditor<a class="anchor" aria-label="anchor" href="#project-6-statci-statistical-cicd-calibration-fuzzing--manuscript-auditor"></a></h2>
 <p><strong>Suggested GitHub Repo:</strong> <code>statci</code><br><strong>GitHub One-Liner:</strong> <em>Automated statistical CI/CD for R: static bug linting, Simulation-Based Calibration fuzzing, manuscript-to-code auditing, and adversarial robustness suites.</em><br><strong>Topics:</strong> <code>r-package</code>, <code>ci-cd</code>, <code>statistical-verification</code>, <code>simulation-based-calibration</code>, <code>quarto</code>, <code>static-analysis</code>, <code>open-science</code>, <code>reproducibility</code></p>
 <div class="section level3">
 <h3 id="project-statement">Project Statement<a class="anchor" aria-label="anchor" href="#project-statement"></a></h3>
-<p>Software engineers rely on continuous integration, static analyzers, and fuzz tests to catch silent bugs before shipping code—yet statistical analyses and quantitative methods packages often reach peer review with undetected flaws: unseeded stochastic steps, parallel RNG seed collisions, silent factor-level drops, uncentered Level-1 predictors causing contextual confounding, biased custom estimators, or copy-pasted numbers in manuscripts that no longer match the underlying model objects. As AI accelerates code generation and models grow more computationally complex, manual spot-checking is no longer enough.</p>
-<p><code>statci</code> brings <strong>automated CI/CD and adversarial verification</strong> to statistical R code and Quarto/RMarkdown manuscripts. It combines an AST-based statistical linter that catches silent methodological traps, an automated calibration and fuzzing harness (Simulation-Based Calibration, Type-I error checks, parallel RNG invariance tests, non-convergence auditing), a <strong>manuscript-to-code consistency auditor</strong> that verifies reported numbers against saved R model objects, and an adversarial sensitivity battery—all packaged with ready-to-use GitHub Actions templates and clean pass/warn/fail HTML audit reports.</p>
+<p>Software engineers rely on continuous integration, static analyzers, and fuzz tests to catch silent bugs before shipping code, yet statistical analyses and quantitative methods packages often reach peer review with undetected flaws: unseeded stochastic steps, parallel RNG seed collisions, silent factor-level drops, uncentered Level-1 predictors causing contextual confounding, biased custom estimators, or copy-pasted numbers in manuscripts that no longer match the underlying model objects. As AI accelerates code generation and models grow more computationally complex, manual spot-checking is no longer enough.</p>
+<p><code>statci</code> brings <strong>automated CI/CD and adversarial verification</strong> to statistical R code and Quarto/R Markdown manuscripts. It combines an AST-based statistical linter that catches silent methodological traps, an automated calibration and fuzzing harness (Simulation-Based Calibration, Type-I error checks, parallel RNG invariance tests, non-convergence auditing), a <strong>manuscript-to-code consistency auditor</strong> that verifies reported numbers against saved R model objects, and an adversarial sensitivity battery, all packaged with ready-to-use GitHub Actions templates and clean pass/warn/fail HTML audit reports.</p>
 </div>
 <div class="section level3">
 <h3 id="why-existing-r-tools-arent-enough">Why Existing R Tools Aren’t Enough<a class="anchor" aria-label="anchor" href="#why-existing-r-tools-arent-enough"></a></h3>
 <ul><li>
 <code>lintr</code> checks code <em>style</em> (spacing, line length), not statistical or methodological correctness (centering traps, parallel RNG safety, data leakage, unseeded stochasticity).</li>
 <li>
-<code>statcheck</code> only checks internal p-value arithmetic in APA strings via regex—it cannot inspect your R code, verify whether numbers match actual fitted model objects, or stress-test your estimator via simulation.</li>
+<code>statcheck</code> only checks internal p-value arithmetic in APA strings via regex; it cannot inspect your R code, verify whether numbers match actual fitted model objects, or stress-test your estimator via simulation.</li>
 <li>
 <code>testthat</code> tests deterministic code logic, not probabilistic statistical properties like Type-I error calibration, coverage, or estimator stability under data perturbations.</li>
 </ul></div>
 <div class="section level3">
 <h3 id="core-architectural-pillars">Core Architectural Pillars<a class="anchor" aria-label="anchor" href="#core-architectural-pillars"></a></h3>
 <ol style="list-style-type: decimal"><li>
-<strong>AST-Based Statistical Linter:</strong> Parses R scripts and Quarto/Rmd code chunks to flag methodological hazards—unseeded stochastic calls, unsafe parallel RNG (<code>mclapply</code>/<code>foreach</code> without L’Ecuyer streams), missing-data silent listwise mismatches, uncentered predictors in multilevel interaction terms, and preprocessing-before-split data leakage.</li>
+<strong>AST-Based Statistical Linter:</strong> Parses R scripts and Quarto/Rmd code chunks to flag methodological hazards: unseeded stochastic calls, unsafe parallel RNG (<code>mclapply</code>/<code>foreach</code> without L’Ecuyer streams), missing-data silent listwise mismatches, uncentered predictors in multilevel interaction terms, and preprocessing-before-split data leakage.</li>
 <li>
 <strong>Estimator Calibration &amp; Fuzzing Harness:</strong> Given any user-supplied data-generating function and estimator, automatically runs parameter-recovery checks, Simulation-Based Calibration (SBC) / Type-I error calibration tests, multi-core RNG invariance checks, and non-convergence/singular-fit audits.</li>
 <li>
-<strong>Manuscript-to-Code Consistency Auditor:</strong> Parses Quarto/Rmd manuscripts alongside saved R model artifacts to cross-check inline estimates, standard errors, p-values, CIs, and sample sizes—catching stale copy-paste discrepancies automatically.</li>
+<strong>Manuscript-to-Code Consistency Auditor:</strong> Parses Quarto/Rmd manuscripts alongside saved R model artifacts to cross-check inline estimates, standard errors, p-values, CIs, and sample sizes, catching stale copy-paste discrepancies automatically.</li>
 <li>
 <strong>Adversarial Sensitivity &amp; Robustness Battery:</strong> Automatically re-runs fitted pipelines under structured stress tests (outlier winsorizing, cluster leave-one-out, alternative missingness handling, bootstrap perturbations), optionally inside an isolated container, and produces a unified pass/warn/fail audit report plus a GitHub Actions workflow template.</li>
 </ol></div>
@@ -81,7 +81,7 @@
 </ul></div>
 <div class="section level3">
 <h3 id="new-conversation-handoff-block">New-Conversation Handoff Block<a class="anchor" aria-label="anchor" href="#new-conversation-handoff-block"></a></h3>
-<pre class="text"><code>We are starting a new flagship, CRAN-grade R package in this repository: `statci` — an automated statistical CI/CD, calibration fuzzing, manuscript-to-code auditing, and adversarial robustness suite for R.
+<pre class="text"><code>We are starting a new flagship, CRAN-grade R package in this repository: `statci`, an automated statistical CI/CD, calibration fuzzing, manuscript-to-code auditing, and adversarial robustness suite for R.
 
 Project mission: Bring software-engineering-grade continuous verification to statistical R pipelines, methods packages, and Quarto manuscripts:
 1. AST-based statistical linter for R scripts and Quarto/Rmd chunks detecting real methodological hazards (unseeded randomness, unsafe parallel RNG, uncentered predictors in multilevel interactions, data leakage, silent factor/missingness drops).

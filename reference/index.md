@@ -8,14 +8,14 @@ incrementally lint Git pull-request diffs, and export SARIF 2.1.0 JSON
 for GitHub Code Scanning.
 
 - [`stat_lint()`](https://marcusharrisphd.com/statci/reference/stat_lint.md)
-  : Lint an R script or Quarto/RMarkdown document for statistical
+  : Lint an R script or Quarto/R Markdown document for statistical
   hazards
 
 - [`stat_lint_text()`](https://marcusharrisphd.com/statci/reference/stat_lint_text.md)
-  : Lint R or Quarto/RMarkdown source code supplied as a string
+  : Lint R or Quarto/R Markdown source code supplied as a string
 
 - [`stat_lint_dir()`](https://marcusharrisphd.com/statci/reference/stat_lint_dir.md)
-  : Lint all R, Quarto, and RMarkdown files in one or more directories
+  : Lint all R, Quarto, and R Markdown files in one or more directories
 
 - [`stat_lint_diff()`](https://marcusharrisphd.com/statci/reference/stat_lint_diff.md)
   : Incrementally lint only added or modified lines in a Git diff / pull
@@ -76,8 +76,8 @@ Cross-check inline prose, Markdown/Quarto tables, LaTeX .tex tables, APA
 statistics, and internal arithmetic against fitted R model objects.
 
 - [`audit_manuscript()`](https://marcusharrisphd.com/statci/reference/audit_manuscript.md)
-  : Audit a Quarto, RMarkdown, or LaTeX manuscript against saved R model
-  objects
+  : Audit a Quarto, R Markdown, or LaTeX manuscript against saved R
+  model objects
 - [`audit_manuscript_text()`](https://marcusharrisphd.com/statci/reference/audit_manuscript_text.md)
   : Audit manuscript prose or tables supplied as an in-memory string
 

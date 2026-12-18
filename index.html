@@ -83,7 +83,7 @@
 <!-- badges: start -->
 
 <blockquote>
-<p><strong>Automated statistical verification and CI/CD for R:</strong> 20-rule AST methodological linter with incremental Git-diff PR linting &amp; SARIF 2.1.0 export, Simulation-Based Calibration (SBC) &amp; power-curve fuzzing, parallel RNG invariance testing, Quarto/RMarkdown/LaTeX manuscript auditing, adversarial sensitivity, and multiverse specification-curve robustness suites.</p>
+<p><strong>Automated statistical verification and CI/CD for R:</strong> 20-rule AST methodological linter with incremental Git-diff PR linting &amp; SARIF 2.1.0 export, Simulation-Based Calibration (SBC) &amp; power-curve fuzzing, parallel RNG invariance testing, Quarto/R Markdown/LaTeX manuscript auditing, adversarial sensitivity, and multiverse specification-curve robustness suites.</p>
 </blockquote>
 <p><strong>Documentation:</strong> <a href="https://marcusharrisphd.com/statci/">https://marcusharrisphd.com/statci/</a></p>
 <div class="section level2">
@@ -92,11 +92,11 @@
 <p>Software teams rely on static analyzers, fuzzers, and continuous integration to catch subtle defects before release. Quantitative pipelines and academic manuscripts routinely suffer from silent statistical bugs that standard R tooling misses:</p>
 <ul>
 <li>
-<strong><code>lintr</code></strong> checks formatting and style—not unseeded stochastic calls, parallel RNG collisions, duplicate worker seeds, train/test data leakage, uncentered multilevel interactions, unvalidated stepwise selection, or silent listwise mismatches.</li>
+<strong><code>lintr</code></strong> checks formatting and style, not unseeded stochastic calls, parallel RNG collisions, duplicate worker seeds, train/test data leakage, uncentered multilevel interactions, unvalidated stepwise selection, or silent listwise mismatches.</li>
 <li>
-<strong><code>statcheck</code></strong> only checks internal APA p-value arithmetic—it cannot inspect R code, cross-check prose and tables against saved R model objects, or audit estimators via simulation.</li>
+<strong><code>statcheck</code></strong> only checks internal APA p-value arithmetic; it cannot inspect R code, cross-check prose and tables against saved R model objects, or audit estimators via simulation.</li>
 <li>
-<strong><code>testthat</code></strong> validates deterministic code logic—not probabilistic properties like Type-I error calibration, exact Clopper-Pearson interval coverage, power monotonicity, rank uniformity, or robustness under data perturbations.</li>
+<strong><code>testthat</code></strong> validates deterministic code logic, not probabilistic properties like Type-I error calibration, exact Clopper-Pearson interval coverage, power monotonicity, rank uniformity, or robustness under data perturbations.</li>
 </ul>
 <p><code>statci</code> unifies five verification pillars into a single CRAN-ready workflow with <code>.statci.yml</code> project orchestration, SARIF 2.1.0 GitHub Code Scanning, standalone HTML/Markdown audit reports, and a security-hardened GitHub Actions generator.</p>
 </div>
@@ -104,7 +104,10 @@
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Install development version from GitHub</span></span>
+<code class="sourceCode R"><span><span class="co"># Install from CRAN (once available)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"statci"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Or install the development version from GitHub</span></span>
 <span><span class="co"># install.packages("remotes")</span></span>
 <span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"MarcusHarrisUConn/statci"</span><span class="op">)</span></span></code></pre></div>
 </div>
@@ -114,7 +117,7 @@
 <div class="section level3">
 <h3 id="id_1-ast-based-statistical-linter--incremental-pr-diff-linting-stat_lint-stat_lint_dir-stat_lint_diff-export_statci_sarif">1. AST-Based Statistical Linter &amp; Incremental PR Diff Linting (<code>stat_lint()</code>, <code>stat_lint_dir()</code>, <code>stat_lint_diff()</code>, <code>export_statci_sarif()</code>)<a class="anchor" aria-label="anchor" href="#id_1-ast-based-statistical-linter--incremental-pr-diff-linting-stat_lint-stat_lint_dir-stat_lint_diff-export_statci_sarif"></a>
 </h3>
-<p>Parses <code>.R</code>, <code>.qmd</code>, and <code>.Rmd</code> files into full XML abstract syntax trees (preserving exact original line numbers and cross-chunk scope in Quarto/RMarkdown documents) and evaluates <strong>20 built-in methodological rules</strong> plus user-registered custom rules (<code><a href="reference/new_stat_rule.html">new_stat_rule()</a></code>, <code><a href="reference/register_stat_rule.html">register_stat_rule()</a></code>):</p>
+<p>Parses <code>.R</code>, <code>.qmd</code>, and <code>.Rmd</code> files into full XML abstract syntax trees (preserving exact original line numbers and cross-chunk scope in Quarto/R Markdown documents) and evaluates <strong>20 built-in methodological rules</strong> plus user-registered custom rules (<code><a href="reference/new_stat_rule.html">new_stat_rule()</a></code>, <code><a href="reference/register_stat_rule.html">register_stat_rule()</a></code>):</p>
 <table class="table">
 <colgroup>
 <col width="33%">
@@ -284,7 +287,7 @@
 <div class="section level3">
 <h3 id="id_3-manuscript-to-code-consistency-auditor-audit_manuscript">3. Manuscript-to-Code Consistency Auditor (<code>audit_manuscript()</code>)<a class="anchor" aria-label="anchor" href="#id_3-manuscript-to-code-consistency-auditor-audit_manuscript"></a>
 </h3>
-<p>Cross-checks prose statistics and tables (<code>b</code>, <code>SE</code>, <code>95% CI</code>, <code>p</code>, <code>N</code>, <code>t</code>, <code>F</code>, <code>chi2</code>, <code>r</code>, <code>R^2</code>, <code>OR</code>, <code>AIC</code>) in <code>.qmd</code>, <code>.Rmd</code>, and <code>.tex</code> manuscripts against saved R model objects (<code>lm</code>, <code>glm</code>, <code>lmerMod</code>, <code>htest</code>, or tidy tables)—plus interval-arithmetic internal consistency checks (<code>t</code> vs <code>b / SE</code>, <code>95% CI</code> symmetry and width):</p>
+<p>Cross-checks prose statistics and tables (<code>b</code>, <code>SE</code>, <code>95% CI</code>, <code>p</code>, <code>N</code>, <code>t</code>, <code>F</code>, <code>chi2</code>, <code>r</code>, <code>R^2</code>, <code>OR</code>, <code>AIC</code>) in <code>.qmd</code>, <code>.Rmd</code>, and <code>.tex</code> manuscripts against saved R model objects (<code>lm</code>, <code>glm</code>, <code>lmerMod</code>, <code>htest</code>, or tidy tables), plus interval-arithmetic internal consistency checks (<code>t</code> vs <code>b / SE</code>, <code>95% CI</code> symmetry and width):</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html" class="external-link">lm</a></span><span class="op">(</span><span class="va">mpg</span> <span class="op">~</span> <span class="va">wt</span>, data <span class="op">=</span> <span class="va">mtcars</span><span class="op">)</span></span>
 <span><span class="fu"><a href="reference/audit_manuscript.html">audit_manuscript</a></span><span class="op">(</span></span>
@@ -337,16 +340,16 @@
 </h2>
 <ul>
 <li>
-<code><a href="articles/getting-started.html">vignette("getting-started", package = "statci")</a></code> — AST linting, 20 rules, custom rules, and reports.</li>
+<code><a href="articles/getting-started.html">vignette("getting-started", package = "statci")</a></code>: AST linting, 20 rules, custom rules, and reports.</li>
 <li>
-<code><a href="articles/calibration-and-robustness.html">vignette("calibration-and-robustness", package = "statci")</a></code> — Estimator calibration, SBC, power curves, parallel RNG invariance, and adversarial sensitivity.</li>
+<code><a href="articles/calibration-and-robustness.html">vignette("calibration-and-robustness", package = "statci")</a></code>: Estimator calibration, SBC, power curves, parallel RNG invariance, and adversarial sensitivity.</li>
 <li>
-<code><a href="articles/manuscript-auditing.html">vignette("manuscript-auditing", package = "statci")</a></code> — Auditing Quarto/RMarkdown/LaTeX prose, tables, APA tests, and internal arithmetic.</li>
+<code><a href="articles/manuscript-auditing.html">vignette("manuscript-auditing", package = "statci")</a></code>: Auditing Quarto/R Markdown/LaTeX prose, tables, APA tests, and internal arithmetic.</li>
 <li>
-<code><a href="articles/multiverse-and-pr-diffs.html">vignette("multiverse-and-pr-diffs", package = "statci")</a></code> — Multiverse specification curves (<code><a href="reference/audit_multiverse.html">audit_multiverse()</a></code>), incremental PR diff linting (<code><a href="reference/stat_lint_diff.html">stat_lint_diff()</a></code>), and data-integrity AST rules.</li>
+<code><a href="articles/multiverse-and-pr-diffs.html">vignette("multiverse-and-pr-diffs", package = "statci")</a></code>: Multiverse specification curves (<code><a href="reference/audit_multiverse.html">audit_multiverse()</a></code>), incremental PR diff linting (<code><a href="reference/stat_lint_diff.html">stat_lint_diff()</a></code>), and data-integrity AST rules.</li>
 <li>
-<code><a href="articles/github-actions-ci.html">vignette("github-actions-ci", package = "statci")</a></code> — <code>.statci.yml</code> config, <code><a href="reference/statci_audit_project.html">statci_audit_project()</a></code>, SARIF 2.1.0, and GitHub Actions.</li>
-<li>See <a href="ARCHITECTURE.html">ARCHITECTURE.md</a> and <a href="SECURITY.html">SECURITY.md</a> for architecture and security details.</li>
+<code><a href="articles/github-actions-ci.html">vignette("github-actions-ci", package = "statci")</a></code>: <code>.statci.yml</code> config, <code><a href="reference/statci_audit_project.html">statci_audit_project()</a></code>, SARIF 2.1.0, and GitHub Actions.</li>
+<li>See <a href="https://marcusharrisphd.com/statci/ARCHITECTURE.html">Architecture</a> and <a href="https://marcusharrisphd.com/statci/SECURITY.html">Security</a> for architecture and security details.</li>
 </ul>
 </div>
 <div class="section level2">

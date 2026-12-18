@@ -1,4 +1,4 @@
-# Lint an R script or Quarto/RMarkdown document for statistical hazards
+# Lint an R script or Quarto/R Markdown document for statistical hazards
 
 Parses `.R`, `.qmd`, or `.Rmd` source code into an abstract syntax tree
 (AST) and evaluates registered statistical and methodological lint
@@ -41,9 +41,12 @@ An S3 object of class `"statci_lint"` containing `findings` (a
 ## Examples
 
 ``` r
-res <- stat_lint_text("x <- rnorm(100)\n")
+tmp <- tempfile(fileext = ".R")
+writeLines("x <- rnorm(100)", tmp)
+res <- stat_lint(tmp)
 res
 #> [FAIL] statci lint: 1 file(s), 20 rule(s) | 1 error(s), 0 warning(s), 0 info
-#> ERROR <text:r>:1:6 (unseeded_randomness): Stochastic call `rnorm()` invoked
-#> without a preceding `set.seed()` or `withr::with_seed()` call.
+#> ERROR file1ada65c2af16.R:1:6 (unseeded_randomness): Stochastic call `rnorm()`
+#> invoked without a preceding `set.seed()` or `withr::with_seed()` call.
+unlink(tmp)
 ```

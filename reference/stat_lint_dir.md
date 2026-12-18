@@ -1,4 +1,4 @@
-# Lint all R, Quarto, and RMarkdown files in one or more directories
+# Lint all R, Quarto, and R Markdown files in one or more directories
 
 Recursively discovers `.R`, `.r`, `.qmd`, and `.Rmd` files under `path`
 and combines their diagnostics into a single `"statci_lint"` object.

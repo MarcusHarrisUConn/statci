@@ -37,7 +37,7 @@ writeLines(c(
 ), tmp)
 cfg <- read_statci_config(tmp)
 cfg
-#> <statci_config> (source: file1a32503d112e.yml)
+#> <statci_config> (source: file1ada108cf7ac.yml)
 #> lint paths: R
 #> excluded rules: cor_without_use_arg
 #> gate fail_on: fail

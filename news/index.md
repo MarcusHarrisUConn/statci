@@ -254,9 +254,8 @@
 - Added `inst/CITATION`, example scripts/manuscripts/configs in
   `inst/examples/`, PDF Field Guide source in
   `inst/guides/statci-guide.Rmd`, `inst/WORDLIST` for zero-misspelling
-  [`spelling::spell_check_package()`](https://docs.ropensci.org/spelling/reference/spell_check_package.html),
-  `cran-comments.md`, `_pkgdown.yml`, and GitHub Actions workflows for
-  `R CMD check` and `pkgdown`.
+  `spelling::spell_check_package()`, `cran-comments.md`, `_pkgdown.yml`,
+  and GitHub Actions workflows for `R CMD check` and `pkgdown`.
 - Audited `DESCRIPTION` (\<= 65-character Title, formal Talts et
   al. 2018 and Clopper & Pearson 1934 DOIs), every exported `.Rd` manual
   page, and strict 2-core /

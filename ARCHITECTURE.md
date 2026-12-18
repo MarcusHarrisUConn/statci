@@ -92,10 +92,10 @@ linted and the invalid chunk yields a `parse_error` diagnostic.
 ### 2.2 Inline Suppressions
 
 Authors can silence intentional exceptions using standard line
-comments: - `# statci-ignore` — suppresses all rules on that line. -
-`# statci-ignore: rule_a, rule_b` — suppresses specific rule IDs on that
+comments: - `# statci-ignore`: suppresses all rules on that line. -
+`# statci-ignore: rule_a, rule_b`: suppresses specific rule IDs on that
 line. - `# statci-ignore-next-line` /
-`# statci-ignore-next-line: rule_a` — suppresses the immediately
+`# statci-ignore-next-line: rule_a`: suppresses the immediately
 following line.
 
 ### 2.3 Extensible Rule Engine & Built-in Rules

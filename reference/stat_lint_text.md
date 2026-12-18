@@ -1,4 +1,4 @@
-# Lint R or Quarto/RMarkdown source code supplied as a string
+# Lint R or Quarto/R Markdown source code supplied as a string
 
 Convenience wrapper around
 [`stat_lint()`](https://marcusharrisphd.com/statci/reference/stat_lint.md)
@@ -24,8 +24,8 @@ stat_lint_text(
 
 - format:
 
-  Source format: `"r"` for R code or `"qmd"` / `"rmd"` for
-  Quarto/RMarkdown documents.
+  Source format: `"r"` for R code or `"qmd"` / `"rmd"` for Quarto/R
+  Markdown documents.
 
 - rules:
 

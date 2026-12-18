@@ -1,7 +1,7 @@
 # Assemble a unified `statci` audit report
 
-Combines results from any subset of `statci` verification suites—AST
-linting
+Combines results from any subset of `statci` verification suites,
+including AST linting
 ([`stat_lint()`](https://marcusharrisphd.com/statci/reference/stat_lint.md)
 /
 [`stat_lint_dir()`](https://marcusharrisphd.com/statci/reference/stat_lint_dir.md)),
@@ -9,12 +9,16 @@ estimator calibration
 ([`audit_estimator()`](https://marcusharrisphd.com/statci/reference/audit_estimator.md)),
 Simulation-Based Calibration
 ([`audit_sbc()`](https://marcusharrisphd.com/statci/reference/audit_sbc.md)),
+power-curve auditing
+([`audit_power_curve()`](https://marcusharrisphd.com/statci/reference/audit_power_curve.md)),
 parallel RNG invariance
 ([`check_parallel_rng()`](https://marcusharrisphd.com/statci/reference/check_parallel_rng.md)),
 manuscript auditing
 ([`audit_manuscript()`](https://marcusharrisphd.com/statci/reference/audit_manuscript.md)),
-and adversarial sensitivity
-([`audit_sensitivity()`](https://marcusharrisphd.com/statci/reference/audit_sensitivity.md))—
+adversarial sensitivity
+([`audit_sensitivity()`](https://marcusharrisphd.com/statci/reference/audit_sensitivity.md)),
+and multiverse specification curves
+([`audit_multiverse()`](https://marcusharrisphd.com/statci/reference/audit_multiverse.md)),
 into a single pass/warn/fail audit report object.
 
 ## Usage

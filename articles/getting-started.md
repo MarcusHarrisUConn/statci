@@ -1,7 +1,7 @@
 # Getting Started with statci: Statistical Linting, Manuscript Auditing & CI Reports
 
 `statci` brings software-engineering-grade continuous integration to
-statistical R pipelines and Quarto/RMarkdown manuscripts. This vignette
+statistical R pipelines and Quarto/R Markdown manuscripts. This vignette
 walks through:
 
 1.  Auditing R scripts and Quarto documents with the AST-based
@@ -99,11 +99,11 @@ lint_bad
 #> statistical arguments.
 ```
 
-Notice how `statci` pinpoints each distinct statistical hazard—hardcoded
-personal paths, unseeded stochasticity, preprocessing before data
-splitting, uncentered multilevel interactions, missing
+Notice how `statci` pinpoints each distinct statistical hazard
+(hardcoded personal paths, unseeded stochasticity, preprocessing before
+data splitting, uncentered multilevel interactions, missing
 convergence/singularity checks, unadjusted multiple testing, and mutable
-`F` instead of `FALSE`—with exact line and column coordinates.
+`F` instead of `FALSE`) with exact line and column coordinates.
 
 ### Exact Line Mapping and Cross-Chunk Scope in Quarto (`.qmd`)
 
@@ -242,8 +242,8 @@ ms_audit
 #> (stale_sample_size)
 ```
 
-Every verified claim—including passing rounded matches, sign flips, and
-stale sample sizes—is returned in `as_tibble(ms_audit)`:
+Every verified claim (including passing rounded matches, sign flips, and
+stale sample sizes) is returned in `as_tibble(ms_audit)`:
 
 ``` r
 
@@ -287,7 +287,7 @@ md_summary <- render_statci_report(rep, format = "markdown")
 cat(substr(md_summary, 1, 600), "...\n")
 #> # Study Replication Audit
 #> 
-#> **Overall Status:** **FAIL** | **Generated:** 2026-11-28 20:40:37 UTC | **statci:** v0.6.0
+#> **Overall Status:** **FAIL** | **Generated:** 2026-12-18 16:36:25 UTC | **statci:** v0.6.0
 #> 
 #> ## Executive Summary
 #> 

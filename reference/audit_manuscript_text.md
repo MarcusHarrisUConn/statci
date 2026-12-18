@@ -60,7 +60,7 @@ audit_manuscript_text(
 - format:
 
   Document format: `"auto"` (detects LaTeX commands automatically),
-  `"markdown"` (Quarto/RMarkdown), or `"tex"` (LaTeX).
+  `"markdown"` (Quarto/R Markdown), or `"tex"` (LaTeX).
 
 - check_internal:
 
