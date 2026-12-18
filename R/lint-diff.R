@@ -84,7 +84,7 @@ parse_unified_diff <- function(diff_lines) {
         if (rem_old == 0L && rem_new == 0L) in_hunk <- FALSE
         next
       } else if (startsWith(ln, "\\")) {
-        # "\ No newline at end of file" — does not consume line counts
+        # "\ No newline at end of file": does not consume line counts
         next
       } else {
         # Unexpected non-hunk line terminates hunk and falls through to header parsing

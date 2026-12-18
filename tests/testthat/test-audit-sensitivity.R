@@ -96,7 +96,7 @@ test_that("audit_sensitivity evaluates observed missingness contrasts and plotti
   )
 
   expect_true(any(grepl("^observed_", res$results$scenario)))
-  if (rlang::is_installed("ggplot2")) {
+  if (requireNamespace("ggplot2", quietly = TRUE)) {
     p <- plot(res)
     expect_s3_class(p, "ggplot")
   }

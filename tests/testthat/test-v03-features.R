@@ -264,7 +264,7 @@ test_that("audit_power_curve passes calibrated curves and catches non-monotonici
   expect_true(is.finite(pc_ok$mde) && pc_ok$mde > 0.2 && pc_ok$mde < 0.7)
   expect_s3_class(as_tibble(pc_ok), "tbl_df")
   expect_invisible(print(pc_ok))
-  if (rlang::is_installed("ggplot2")) {
+  if (requireNamespace("ggplot2", quietly = TRUE)) {
     expect_s3_class(plot(pc_ok), "ggplot")
   }
 

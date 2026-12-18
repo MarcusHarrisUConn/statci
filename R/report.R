@@ -2,12 +2,14 @@
 
 #' Assemble a unified `statci` audit report
 #'
-#' Combines results from any subset of `statci` verification suites—AST linting
-#' ([stat_lint()] / [stat_lint_dir()]), estimator calibration
+#' Combines results from any subset of `statci` verification suites, including
+#' AST linting ([stat_lint()] / [stat_lint_dir()]), estimator calibration
 #' ([audit_estimator()]), Simulation-Based Calibration ([audit_sbc()]),
-#' parallel RNG invariance ([check_parallel_rng()]), manuscript auditing
-#' ([audit_manuscript()]), and adversarial sensitivity ([audit_sensitivity()])—
-#' into a single pass/warn/fail audit report object.
+#' power-curve auditing ([audit_power_curve()]), parallel RNG invariance
+#' ([check_parallel_rng()]), manuscript auditing ([audit_manuscript()]),
+#' adversarial sensitivity ([audit_sensitivity()]), and multiverse
+#' specification curves ([audit_multiverse()]), into a single pass/warn/fail
+#' audit report object.
 #'
 #' @param lint Optional `"statci_lint"` object.
 #' @param estimator Optional `"statci_estimator_audit"` object.
@@ -203,7 +205,7 @@ statci_report <- function(lint = NULL,
   }
 
   overall <- combine_status(sections$status)
-  pkg_ver <- tryCatch(as.character(utils::packageVersion("statci")), error = function(e) "0.1.0")
+  pkg_ver <- tryCatch(as.character(utils::packageVersion("statci")), error = function(e) "0.6.0")
   meta <- utils::modifyList(
     list(
       created_at = format(Sys.time(), "%Y-%m-%d %H:%M:%S %Z"),

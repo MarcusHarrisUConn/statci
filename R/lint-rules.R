@@ -1,4 +1,4 @@
-# Statistical lint rule S3 constructor, registry, and 13 built-in AST rules
+# Statistical lint rule S3 constructor, registry, and 20 built-in AST rules
 
 .statci_rule_registry <- new.env(parent = emptyenv())
 
@@ -240,7 +240,7 @@ default_rule_ids <- function() {
 }
 
 # ===========================================================================
-# Built-in Rule Implementations (13 AST Rules)
+# Built-in Rule Implementations (20 AST Rules)
 # ===========================================================================
 
 # 1. unseeded_randomness
@@ -1416,7 +1416,7 @@ check_silent_na_coercion <- function(ctx) {
       arg_syms <- ast_symbols(arg_expr)
       arg_txt <- xml2::xml_text(arg_expr)
 
-      # Exempt as.numeric(as.character(factor_var)) — recommended fix for silent_factor_drop
+      # Exempt as.numeric(as.character(factor_var)): recommended fix for silent_factor_drop
       if ("as.character" %in% arg_calls &&
           (length(intersect(arg_syms, factor_vars)) > 0L || any(arg_calls %in% factor_creators))) {
         next

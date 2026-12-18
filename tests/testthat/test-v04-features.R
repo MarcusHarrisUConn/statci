@@ -194,7 +194,7 @@ test_that("audit_multiverse evaluates specification curves, detects fragility, p
   expect_invisible(print(mv_ok))
   sm_mv <- summary(mv_ok)
   expect_equal(sm_mv$overall$status, "pass")
-  if (rlang::is_installed("ggplot2")) {
+  if (requireNamespace("ggplot2", quietly = TRUE)) {
     expect_s3_class(plot(mv_ok), "ggplot")
   }
 
@@ -260,7 +260,7 @@ test_that("covr regression and branch-coverage checks across utils, parser, manu
   ))
   expect_equal(names(norm_explicit$estimate), "beta1")
   expect_equal(norm_explicit$p_value[["beta1"]], 0.01)
-  if (rlang::is_installed("lme4")) {
+  if (requireNamespace("lme4", quietly = TRUE)) {
     fm <- lme4::lmer(Reaction ~ Days + (1 | Subject), data = lme4::sleepstudy)
     expect_true("Days" %in% names(statci:::default_extract_estimates(fm)))
   }

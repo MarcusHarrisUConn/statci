@@ -2,7 +2,7 @@
 % Please edit documentation in R/lint-engine.R
 \name{stat_lint}
 \alias{stat_lint}
-\title{Lint an R script or Quarto/RMarkdown document for statistical hazards}
+\title{Lint an R script or Quarto/R Markdown document for statistical hazards}
 \usage{
 stat_lint(path, rules = NULL, exclude_rules = NULL, skip_eval_false = FALSE)
 }
@@ -28,6 +28,9 @@ Parses \code{.R}, \code{.qmd}, or \code{.Rmd} source code into an abstract synta
 and evaluates registered statistical and methodological lint rules.
 }
 \examples{
-res <- stat_lint_text("x <- rnorm(100)\n")
+tmp <- tempfile(fileext = ".R")
+writeLines("x <- rnorm(100)", tmp)
+res <- stat_lint(tmp)
 res
+unlink(tmp)
 }

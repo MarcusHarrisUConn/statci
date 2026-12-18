@@ -568,7 +568,7 @@ plot.statci_sensitivity <- function(x, parameter = NULL, ...) {
     rlang::abort("No sensitivity scenarios available to plot.")
   }
 
-  if (rlang::is_installed("ggplot2")) {
+  if (requireNamespace("ggplot2", quietly = TRUE)) {
     p <- ggplot2::ggplot(
       df,
       ggplot2::aes(x = .data[["perturbed"]], y = .data[["scenario"]], color = .data[["status"]])

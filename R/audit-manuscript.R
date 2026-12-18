@@ -1,11 +1,11 @@
 # Manuscript-to-Code Consistency Auditor for Quarto (.qmd), RMarkdown (.Rmd), and LaTeX (.tex)
 
-#' Audit a Quarto, RMarkdown, or LaTeX manuscript against saved R model objects
+#' Audit a Quarto, R Markdown, or LaTeX manuscript against saved R model objects
 #'
 #' Parses inline prose and Markdown/LaTeX tables in `.qmd`, `.Rmd`, `.md`, or
-#' `.tex` manuscripts—covering point estimates, standard errors, p-values,
+#' `.tex` manuscripts (covering point estimates, standard errors, p-values,
 #' confidence intervals, test statistics (`t`, `z`, `F`, `chi2`, `r`), odds
-#' ratios (`OR`), sample sizes (`N`), \eqn{R^2}, and AIC/BIC—and cross-checks
+#' ratios (`OR`), sample sizes (`N`), \eqn{R^2}, and AIC/BIC) and cross-checks
 #' them against fitted R model objects (`lm`, `glm`, `lmerMod`, `htest`, or
 #' tidy summary data frames). Also performs **internal arithmetic
 #' cross-checking** (verifying that reported `t`/`z` matches `b / SE` and that
@@ -44,12 +44,13 @@
 #'
 #' @examples
 #' fit <- lm(mpg ~ wt, data = mtcars)
-#' txt <- paste0(
-#'   "<!-- statci: model=fit term=wt -->\n",
-#'   "Weight predicted MPG (b = ", round(coef(fit)["wt"], 2),
-#'   ", N = ", nobs(fit), ").\n"
-#' )
-#' audit_manuscript_text(txt, models = list(fit = fit))
+#' tmp <- tempfile(fileext = ".qmd")
+#' writeLines(c(
+#'   "<!-- statci: model=fit term=wt -->",
+#'   paste0("Weight predicted MPG (b = ", round(coef(fit)["wt"], 2), ", N = ", nobs(fit), ").")
+#' ), tmp)
+#' audit_manuscript(tmp, models = list(fit = fit))
+#' unlink(tmp)
 audit_manuscript <- function(manuscript,
                              models = NULL,
                              tol_extra = 0,
@@ -79,7 +80,7 @@ audit_manuscript <- function(manuscript,
 #'
 #' @param text Character scalar or vector of manuscript lines.
 #' @param format Document format: `"auto"` (detects LaTeX commands
-#'   automatically), `"markdown"` (Quarto/RMarkdown), or `"tex"` (LaTeX).
+#'   automatically), `"markdown"` (Quarto/R Markdown), or `"tex"` (LaTeX).
 #' @inheritParams audit_manuscript
 #'
 #' @return An S3 object of class `"statci_manuscript_audit"`.

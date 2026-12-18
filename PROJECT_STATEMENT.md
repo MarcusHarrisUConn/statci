@@ -1,23 +1,23 @@
-## Project 6: `statci` — Statistical CI/CD, Calibration Fuzzing & Manuscript Auditor
+## Project 6: `statci`: Statistical CI/CD, Calibration Fuzzing & Manuscript Auditor
 
 **Suggested GitHub Repo:** `statci`  
 **GitHub One-Liner:** *Automated statistical CI/CD for R: static bug linting, Simulation-Based Calibration fuzzing, manuscript-to-code auditing, and adversarial robustness suites.*  
 **Topics:** `r-package`, `ci-cd`, `statistical-verification`, `simulation-based-calibration`, `quarto`, `static-analysis`, `open-science`, `reproducibility`
 
 ### Project Statement
-Software engineers rely on continuous integration, static analyzers, and fuzz tests to catch silent bugs before shipping code—yet statistical analyses and quantitative methods packages often reach peer review with undetected flaws: unseeded stochastic steps, parallel RNG seed collisions, silent factor-level drops, uncentered Level-1 predictors causing contextual confounding, biased custom estimators, or copy-pasted numbers in manuscripts that no longer match the underlying model objects. As AI accelerates code generation and models grow more computationally complex, manual spot-checking is no longer enough.
+Software engineers rely on continuous integration, static analyzers, and fuzz tests to catch silent bugs before shipping code, yet statistical analyses and quantitative methods packages often reach peer review with undetected flaws: unseeded stochastic steps, parallel RNG seed collisions, silent factor-level drops, uncentered Level-1 predictors causing contextual confounding, biased custom estimators, or copy-pasted numbers in manuscripts that no longer match the underlying model objects. As AI accelerates code generation and models grow more computationally complex, manual spot-checking is no longer enough.
 
-`statci` brings **automated CI/CD and adversarial verification** to statistical R code and Quarto/RMarkdown manuscripts. It combines an AST-based statistical linter that catches silent methodological traps, an automated calibration and fuzzing harness (Simulation-Based Calibration, Type-I error checks, parallel RNG invariance tests, non-convergence auditing), a **manuscript-to-code consistency auditor** that verifies reported numbers against saved R model objects, and an adversarial sensitivity battery—all packaged with ready-to-use GitHub Actions templates and clean pass/warn/fail HTML audit reports.
+`statci` brings **automated CI/CD and adversarial verification** to statistical R code and Quarto/R Markdown manuscripts. It combines an AST-based statistical linter that catches silent methodological traps, an automated calibration and fuzzing harness (Simulation-Based Calibration, Type-I error checks, parallel RNG invariance tests, non-convergence auditing), a **manuscript-to-code consistency auditor** that verifies reported numbers against saved R model objects, and an adversarial sensitivity battery, all packaged with ready-to-use GitHub Actions templates and clean pass/warn/fail HTML audit reports.
 
 ### Why Existing R Tools Aren't Enough
 - `lintr` checks code *style* (spacing, line length), not statistical or methodological correctness (centering traps, parallel RNG safety, data leakage, unseeded stochasticity).
-- `statcheck` only checks internal p-value arithmetic in APA strings via regex—it cannot inspect your R code, verify whether numbers match actual fitted model objects, or stress-test your estimator via simulation.
+- `statcheck` only checks internal p-value arithmetic in APA strings via regex; it cannot inspect your R code, verify whether numbers match actual fitted model objects, or stress-test your estimator via simulation.
 - `testthat` tests deterministic code logic, not probabilistic statistical properties like Type-I error calibration, coverage, or estimator stability under data perturbations.
 
 ### Core Architectural Pillars
-1. **AST-Based Statistical Linter:** Parses R scripts and Quarto/Rmd code chunks to flag methodological hazards—unseeded stochastic calls, unsafe parallel RNG (`mclapply`/`foreach` without L'Ecuyer streams), missing-data silent listwise mismatches, uncentered predictors in multilevel interaction terms, and preprocessing-before-split data leakage.
+1. **AST-Based Statistical Linter:** Parses R scripts and Quarto/Rmd code chunks to flag methodological hazards: unseeded stochastic calls, unsafe parallel RNG (`mclapply`/`foreach` without L'Ecuyer streams), missing-data silent listwise mismatches, uncentered predictors in multilevel interaction terms, and preprocessing-before-split data leakage.
 2. **Estimator Calibration & Fuzzing Harness:** Given any user-supplied data-generating function and estimator, automatically runs parameter-recovery checks, Simulation-Based Calibration (SBC) / Type-I error calibration tests, multi-core RNG invariance checks, and non-convergence/singular-fit audits.
-3. **Manuscript-to-Code Consistency Auditor:** Parses Quarto/Rmd manuscripts alongside saved R model artifacts to cross-check inline estimates, standard errors, p-values, CIs, and sample sizes—catching stale copy-paste discrepancies automatically.
+3. **Manuscript-to-Code Consistency Auditor:** Parses Quarto/Rmd manuscripts alongside saved R model artifacts to cross-check inline estimates, standard errors, p-values, CIs, and sample sizes, catching stale copy-paste discrepancies automatically.
 4. **Adversarial Sensitivity & Robustness Battery:** Automatically re-runs fitted pipelines under structured stress tests (outlier winsorizing, cluster leave-one-out, alternative missingness handling, bootstrap perturbations), optionally inside an isolated container, and produces a unified pass/warn/fail audit report plus a GitHub Actions workflow template.
 
 ### v1 Definition of Done
@@ -28,7 +28,7 @@ Software engineers rely on continuous integration, static analyzers, and fuzz te
 
 ### New-Conversation Handoff Block
 ```text
-We are starting a new flagship, CRAN-grade R package in this repository: `statci` — an automated statistical CI/CD, calibration fuzzing, manuscript-to-code auditing, and adversarial robustness suite for R.
+We are starting a new flagship, CRAN-grade R package in this repository: `statci`, an automated statistical CI/CD, calibration fuzzing, manuscript-to-code auditing, and adversarial robustness suite for R.
 
 Project mission: Bring software-engineering-grade continuous verification to statistical R pipelines, methods packages, and Quarto manuscripts:
 1. AST-based statistical linter for R scripts and Quarto/Rmd chunks detecting real methodological hazards (unseeded randomness, unsafe parallel RNG, uncentered predictors in multilevel interactions, data leakage, silent factor/missingness drops).

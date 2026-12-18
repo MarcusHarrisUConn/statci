@@ -188,7 +188,7 @@ test_that("audit_estimator integrates SBC, parallel RNG, glm, htest, and lmerMod
   expect_false(is.null(combo$sbc))
   expect_false(is.null(combo$parallel_rng))
   expect_equal(combo$parallel_rng$status, "pass")
-  if (rlang::is_installed("ggplot2")) {
+  if (requireNamespace("ggplot2", quietly = TRUE)) {
     expect_s3_class(plot(combo$sbc), "ggplot")
   }
 

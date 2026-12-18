@@ -1,6 +1,6 @@
 # Public AST-based statistical linter engine
 
-#' Lint an R script or Quarto/RMarkdown document for statistical hazards
+#' Lint an R script or Quarto/R Markdown document for statistical hazards
 #'
 #' Parses `.R`, `.qmd`, or `.Rmd` source code into an abstract syntax tree (AST)
 #' and evaluates registered statistical and methodological lint rules.
@@ -19,8 +19,11 @@
 #' @export
 #'
 #' @examples
-#' res <- stat_lint_text("x <- rnorm(100)\n")
+#' tmp <- tempfile(fileext = ".R")
+#' writeLines("x <- rnorm(100)", tmp)
+#' res <- stat_lint(tmp)
 #' res
+#' unlink(tmp)
 stat_lint <- function(path,
                       rules = NULL,
                       exclude_rules = NULL,
@@ -39,14 +42,14 @@ stat_lint <- function(path,
   )
 }
 
-#' Lint R or Quarto/RMarkdown source code supplied as a string
+#' Lint R or Quarto/R Markdown source code supplied as a string
 #'
 #' Convenience wrapper around [stat_lint()] for in-memory code strings, unit
 #' tests, and programmatic checks.
 #'
 #' @param text Character scalar or vector of source lines.
 #' @param format Source format: `"r"` for R code or `"qmd"` / `"rmd"` for
-#'   Quarto/RMarkdown documents.
+#'   Quarto/R Markdown documents.
 #' @param rules Optional character vector of rule IDs or list of `statci_rule`
 #'   objects. Default `NULL` runs all registered rules.
 #' @param exclude_rules Optional character vector of rule IDs to skip.
@@ -80,7 +83,7 @@ stat_lint_text <- function(text,
   )
 }
 
-#' Lint all R, Quarto, and RMarkdown files in one or more directories
+#' Lint all R, Quarto, and R Markdown files in one or more directories
 #'
 #' Recursively discovers `.R`, `.r`, `.qmd`, and `.Rmd` files under `path` and
 #' combines their diagnostics into a single `"statci_lint"` object.

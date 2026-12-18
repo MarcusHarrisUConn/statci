@@ -14,7 +14,7 @@ knitr::opts_chunk$set(
 )
 ```
 
-`statci` brings software-engineering-grade continuous integration to statistical R pipelines and Quarto/RMarkdown manuscripts. This vignette walks through:
+`statci` brings software-engineering-grade continuous integration to statistical R pipelines and Quarto/R Markdown manuscripts. This vignette walks through:
 
 1. Auditing R scripts and Quarto documents with the AST-based statistical linter.
 2. Suppressing intentional exceptions and registering custom AST rules.
@@ -52,7 +52,7 @@ lint_bad <- stat_lint_text(flawed_script)
 lint_bad
 ```
 
-Notice how `statci` pinpoints each distinct statistical hazard—hardcoded personal paths, unseeded stochasticity, preprocessing before data splitting, uncentered multilevel interactions, missing convergence/singularity checks, unadjusted multiple testing, and mutable `F` instead of `FALSE`—with exact line and column coordinates.
+Notice how `statci` pinpoints each distinct statistical hazard (hardcoded personal paths, unseeded stochasticity, preprocessing before data splitting, uncentered multilevel interactions, missing convergence/singularity checks, unadjusted multiple testing, and mutable `F` instead of `FALSE`) with exact line and column coordinates.
 
 ### Exact Line Mapping and Cross-Chunk Scope in Quarto (`.qmd`)
 
@@ -159,7 +159,7 @@ ms_audit <- audit_manuscript_text(draft_qmd, models = list(primary = fit_primary
 ms_audit
 ```
 
-Every verified claim—including passing rounded matches, sign flips, and stale sample sizes—is returned in `as_tibble(ms_audit)`:
+Every verified claim (including passing rounded matches, sign flips, and stale sample sizes) is returned in `as_tibble(ms_audit)`:
 
 ```{r ms-tibble}
 as_tibble(ms_audit)[, c("line", "term", "metric", "reported_raw", "actual", "issue_type", "status")]

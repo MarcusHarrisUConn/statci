@@ -74,7 +74,7 @@ default_extract_estimates <- function(x, include_intercept = FALSE) {
     return(est)
   }
   if (inherits(x, c("lmerMod", "glmerMod", "nlmerMod"))) {
-    if (rlang::is_installed("lme4")) {
+    if (requireNamespace("lme4", quietly = TRUE)) {
       cf <- lme4::fixef(x)
     } else {
       cf <- stats::coef(summary(x))[, 1L]
@@ -132,7 +132,7 @@ normalize_estimator_result <- function(res, alpha = 0.05) {
     }
     ci_l <- est - z_crit * se
     ci_u <- est + z_crit * se
-    singular <- if (rlang::is_installed("lme4")) {
+    singular <- if (requireNamespace("lme4", quietly = TRUE)) {
       isTRUE(tryCatch(lme4::isSingular(res), error = function(e) FALSE))
     } else {
       FALSE

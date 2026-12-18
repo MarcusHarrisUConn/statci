@@ -318,7 +318,7 @@ plot.statci_sbc <- function(x, parameter = NULL, ...) {
   lo <- stats::qbinom(0.005, size = x$n_valid, prob = 1 / n_b)
   hi <- stats::qbinom(0.995, size = x$n_valid, prob = 1 / n_b)
 
-  if (rlang::is_installed("ggplot2")) {
+  if (requireNamespace("ggplot2", quietly = TRUE)) {
     df <- data.frame(bin = seq_len(n_b), count = counts)
     p <- ggplot2::ggplot(df, ggplot2::aes(x = .data[["bin"]], y = .data[["count"]])) +
       ggplot2::annotate("rect", xmin = 0.5, xmax = n_b + 0.5, ymin = lo, ymax = hi, fill = "#CBD5E1", alpha = 0.5) +

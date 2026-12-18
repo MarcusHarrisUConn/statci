@@ -2,7 +2,7 @@
 % Please edit documentation in R/audit-manuscript.R
 \name{audit_manuscript}
 \alias{audit_manuscript}
-\title{Audit a Quarto, RMarkdown, or LaTeX manuscript against saved R model objects}
+\title{Audit a Quarto, R Markdown, or LaTeX manuscript against saved R model objects}
 \usage{
 audit_manuscript(
   manuscript,
@@ -48,9 +48,9 @@ An S3 object of class \code{"statci_manuscript_audit"} containing \code{checks}
 }
 \description{
 Parses inline prose and Markdown/LaTeX tables in \code{.qmd}, \code{.Rmd}, \code{.md}, or
-\code{.tex} manuscripts—covering point estimates, standard errors, p-values,
+\code{.tex} manuscripts (covering point estimates, standard errors, p-values,
 confidence intervals, test statistics (\code{t}, \code{z}, \code{F}, \code{chi2}, \code{r}), odds
-ratios (\code{OR}), sample sizes (\code{N}), \eqn{R^2}, and AIC/BIC—and cross-checks
+ratios (\code{OR}), sample sizes (\code{N}), \eqn{R^2}, and AIC/BIC) and cross-checks
 them against fitted R model objects (\code{lm}, \code{glm}, \code{lmerMod}, \code{htest}, or
 tidy summary data frames). Also performs \strong{internal arithmetic
 cross-checking} (verifying that reported \code{t}/\code{z} matches \code{b / SE} and that
@@ -67,10 +67,11 @@ Supports explicit annotations for zero-ambiguity binding:
 }
 \examples{
 fit <- lm(mpg ~ wt, data = mtcars)
-txt <- paste0(
-  "<!-- statci: model=fit term=wt -->\n",
-  "Weight predicted MPG (b = ", round(coef(fit)["wt"], 2),
-  ", N = ", nobs(fit), ").\n"
-)
-audit_manuscript_text(txt, models = list(fit = fit))
+tmp <- tempfile(fileext = ".qmd")
+writeLines(c(
+  "<!-- statci: model=fit term=wt -->",
+  paste0("Weight predicted MPG (b = ", round(coef(fit)["wt"], 2), ", N = ", nobs(fit), ").")
+), tmp)
+audit_manuscript(tmp, models = list(fit = fit))
+unlink(tmp)
 }

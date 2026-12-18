@@ -45,12 +45,14 @@ An S3 object of class \code{"statci_report"} containing \code{title},
 \code{status} (\code{"pass"}, \code{"warn"}, or \code{"fail"}).
 }
 \description{
-Combines results from any subset of \code{statci} verification suites—AST linting
-(\code{\link[=stat_lint]{stat_lint()}} / \code{\link[=stat_lint_dir]{stat_lint_dir()}}), estimator calibration
+Combines results from any subset of \code{statci} verification suites, including
+AST linting (\code{\link[=stat_lint]{stat_lint()}} / \code{\link[=stat_lint_dir]{stat_lint_dir()}}), estimator calibration
 (\code{\link[=audit_estimator]{audit_estimator()}}), Simulation-Based Calibration (\code{\link[=audit_sbc]{audit_sbc()}}),
-parallel RNG invariance (\code{\link[=check_parallel_rng]{check_parallel_rng()}}), manuscript auditing
-(\code{\link[=audit_manuscript]{audit_manuscript()}}), and adversarial sensitivity (\code{\link[=audit_sensitivity]{audit_sensitivity()}})—
-into a single pass/warn/fail audit report object.
+power-curve auditing (\code{\link[=audit_power_curve]{audit_power_curve()}}), parallel RNG invariance
+(\code{\link[=check_parallel_rng]{check_parallel_rng()}}), manuscript auditing (\code{\link[=audit_manuscript]{audit_manuscript()}}),
+adversarial sensitivity (\code{\link[=audit_sensitivity]{audit_sensitivity()}}), and multiverse
+specification curves (\code{\link[=audit_multiverse]{audit_multiverse()}}), into a single pass/warn/fail
+audit report object.
 }
 \examples{
 lint_res <- stat_lint_text("set.seed(1)\nx <- rnorm(20)\n")

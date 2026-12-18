@@ -2,7 +2,7 @@
 % Please edit documentation in R/lint-engine.R
 \name{stat_lint_dir}
 \alias{stat_lint_dir}
-\title{Lint all R, Quarto, and RMarkdown files in one or more directories}
+\title{Lint all R, Quarto, and R Markdown files in one or more directories}
 \usage{
 stat_lint_dir(
   path = ".",

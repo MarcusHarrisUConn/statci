@@ -363,7 +363,7 @@ plot.statci_power_curve <- function(x, ...) {
   tp <- x$settings$target_power
   al <- x$settings$alpha
 
-  if (rlang::is_installed("ggplot2")) {
+  if (requireNamespace("ggplot2", quietly = TRUE)) {
     p <- ggplot2::ggplot(df, ggplot2::aes(x = .data[["effect"]], y = .data[["power"]])) +
       ggplot2::geom_ribbon(
         ggplot2::aes(ymin = .data[["ci_low"]], ymax = .data[["ci_high"]]),

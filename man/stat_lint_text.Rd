@@ -2,7 +2,7 @@
 % Please edit documentation in R/lint-engine.R
 \name{stat_lint_text}
 \alias{stat_lint_text}
-\title{Lint R or Quarto/RMarkdown source code supplied as a string}
+\title{Lint R or Quarto/R Markdown source code supplied as a string}
 \usage{
 stat_lint_text(
   text,
@@ -16,7 +16,7 @@ stat_lint_text(
 \item{text}{Character scalar or vector of source lines.}
 
 \item{format}{Source format: \code{"r"} for R code or \code{"qmd"} / \code{"rmd"} for
-Quarto/RMarkdown documents.}
+Quarto/R Markdown documents.}
 
 \item{rules}{Optional character vector of rule IDs or list of \code{statci_rule}
 objects. Default \code{NULL} runs all registered rules.}

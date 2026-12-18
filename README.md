@@ -6,7 +6,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-264653.svg)](https://marcusharrisphd.com/statci/LICENSE-text.html)
 <!-- badges: end -->
 
-> **Automated statistical verification and CI/CD for R:** 20-rule AST methodological linter with incremental Git-diff PR linting & SARIF 2.1.0 export, Simulation-Based Calibration (SBC) & power-curve fuzzing, parallel RNG invariance testing, Quarto/RMarkdown/LaTeX manuscript auditing, adversarial sensitivity, and multiverse specification-curve robustness suites.
+> **Automated statistical verification and CI/CD for R:** 20-rule AST methodological linter with incremental Git-diff PR linting & SARIF 2.1.0 export, Simulation-Based Calibration (SBC) & power-curve fuzzing, parallel RNG invariance testing, Quarto/R Markdown/LaTeX manuscript auditing, adversarial sensitivity, and multiverse specification-curve robustness suites.
 
 **Documentation:** [https://marcusharrisphd.com/statci/](https://marcusharrisphd.com/statci/)
 
@@ -14,16 +14,19 @@
 
 Software teams rely on static analyzers, fuzzers, and continuous integration to catch subtle defects before release. Quantitative pipelines and academic manuscripts routinely suffer from silent statistical bugs that standard R tooling misses:
 
-- **`lintr`** checks formatting and style—not unseeded stochastic calls, parallel RNG collisions, duplicate worker seeds, train/test data leakage, uncentered multilevel interactions, unvalidated stepwise selection, or silent listwise mismatches.
-- **`statcheck`** only checks internal APA p-value arithmetic—it cannot inspect R code, cross-check prose and tables against saved R model objects, or audit estimators via simulation.
-- **`testthat`** validates deterministic code logic—not probabilistic properties like Type-I error calibration, exact Clopper-Pearson interval coverage, power monotonicity, rank uniformity, or robustness under data perturbations.
+- **`lintr`** checks formatting and style, not unseeded stochastic calls, parallel RNG collisions, duplicate worker seeds, train/test data leakage, uncentered multilevel interactions, unvalidated stepwise selection, or silent listwise mismatches.
+- **`statcheck`** only checks internal APA p-value arithmetic; it cannot inspect R code, cross-check prose and tables against saved R model objects, or audit estimators via simulation.
+- **`testthat`** validates deterministic code logic, not probabilistic properties like Type-I error calibration, exact Clopper-Pearson interval coverage, power monotonicity, rank uniformity, or robustness under data perturbations.
 
 `statci` unifies five verification pillars into a single CRAN-ready workflow with `.statci.yml` project orchestration, SARIF 2.1.0 GitHub Code Scanning, standalone HTML/Markdown audit reports, and a security-hardened GitHub Actions generator.
 
 ## Installation
 
 ```r
-# Install development version from GitHub
+# Install from CRAN (once available)
+install.packages("statci")
+
+# Or install the development version from GitHub
 # install.packages("remotes")
 remotes::install_github("MarcusHarrisUConn/statci")
 ```
@@ -32,7 +35,7 @@ remotes::install_github("MarcusHarrisUConn/statci")
 
 ### 1. AST-Based Statistical Linter & Incremental PR Diff Linting (`stat_lint()`, `stat_lint_dir()`, `stat_lint_diff()`, `export_statci_sarif()`)
 
-Parses `.R`, `.qmd`, and `.Rmd` files into full XML abstract syntax trees (preserving exact original line numbers and cross-chunk scope in Quarto/RMarkdown documents) and evaluates **20 built-in methodological rules** plus user-registered custom rules (`new_stat_rule()`, `register_stat_rule()`):
+Parses `.R`, `.qmd`, and `.Rmd` files into full XML abstract syntax trees (preserving exact original line numbers and cross-chunk scope in Quarto/R Markdown documents) and evaluates **20 built-in methodological rules** plus user-registered custom rules (`new_stat_rule()`, `register_stat_rule()`):
 
 | Rule ID | Severity | Hazard Detected |
 |---|---|---|
@@ -101,7 +104,7 @@ pc_audit <- audit_power_curve(
 
 ### 3. Manuscript-to-Code Consistency Auditor (`audit_manuscript()`)
 
-Cross-checks prose statistics and tables (`b`, `SE`, `95% CI`, `p`, `N`, `t`, `F`, `chi2`, `r`, `R^2`, `OR`, `AIC`) in `.qmd`, `.Rmd`, and `.tex` manuscripts against saved R model objects (`lm`, `glm`, `lmerMod`, `htest`, or tidy tables)—plus interval-arithmetic internal consistency checks (`t` vs `b / SE`, `95% CI` symmetry and width):
+Cross-checks prose statistics and tables (`b`, `SE`, `95% CI`, `p`, `N`, `t`, `F`, `chi2`, `r`, `R^2`, `OR`, `AIC`) in `.qmd`, `.Rmd`, and `.tex` manuscripts against saved R model objects (`lm`, `glm`, `lmerMod`, `htest`, or tidy tables), plus interval-arithmetic internal consistency checks (`t` vs `b / SE`, `95% CI` symmetry and width):
 
 ```r
 fit <- lm(mpg ~ wt, data = mtcars)
@@ -153,12 +156,12 @@ use_statci_github_action(lint_paths = c("R", "analysis"), upload_sarif = TRUE)
 
 ## Documentation & Guides
 
-- `vignette("getting-started", package = "statci")` — AST linting, 20 rules, custom rules, and reports.
-- `vignette("calibration-and-robustness", package = "statci")` — Estimator calibration, SBC, power curves, parallel RNG invariance, and adversarial sensitivity.
-- `vignette("manuscript-auditing", package = "statci")` — Auditing Quarto/RMarkdown/LaTeX prose, tables, APA tests, and internal arithmetic.
-- `vignette("multiverse-and-pr-diffs", package = "statci")` — Multiverse specification curves (`audit_multiverse()`), incremental PR diff linting (`stat_lint_diff()`), and data-integrity AST rules.
-- `vignette("github-actions-ci", package = "statci")` — `.statci.yml` config, `statci_audit_project()`, SARIF 2.1.0, and GitHub Actions.
-- See [ARCHITECTURE.md](ARCHITECTURE.md) and [SECURITY.md](SECURITY.md) for architecture and security details.
+- `vignette("getting-started", package = "statci")`: AST linting, 20 rules, custom rules, and reports.
+- `vignette("calibration-and-robustness", package = "statci")`: Estimator calibration, SBC, power curves, parallel RNG invariance, and adversarial sensitivity.
+- `vignette("manuscript-auditing", package = "statci")`: Auditing Quarto/R Markdown/LaTeX prose, tables, APA tests, and internal arithmetic.
+- `vignette("multiverse-and-pr-diffs", package = "statci")`: Multiverse specification curves (`audit_multiverse()`), incremental PR diff linting (`stat_lint_diff()`), and data-integrity AST rules.
+- `vignette("github-actions-ci", package = "statci")`: `.statci.yml` config, `statci_audit_project()`, SARIF 2.1.0, and GitHub Actions.
+- See [Architecture](https://marcusharrisphd.com/statci/ARCHITECTURE.html) and [Security](https://marcusharrisphd.com/statci/SECURITY.html) for architecture and security details.
 
 ## Quantitative Research Suite
 

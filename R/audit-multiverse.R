@@ -486,7 +486,7 @@ plot.statci_multiverse <- function(x, ...) {
   }
   mat_df <- do.call(rbind, mat_rows)
 
-  if (rlang::is_installed("ggplot2")) {
+  if (requireNamespace("ggplot2", quietly = TRUE)) {
     # Assemble two-panel faceted ggplot sharing exact x = plot_rank alignment
     top_df <- data.frame(
       plot_rank = df$plot_rank,

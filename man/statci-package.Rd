@@ -6,8 +6,8 @@
 \alias{statci-package}
 \title{statci: Statistical Verification, Calibration, and Manuscript Auditing}
 \description{
-Automated continuous integration and verification tools for statistical R
-pipelines, methods packages, and Quarto/RMarkdown/LaTeX manuscripts.
+Automated continuous integration and verification workflows for statistical R
+pipelines, methods packages, and Quarto/R Markdown/LaTeX manuscripts.
 }
 \section{Verification Pillars}{
 

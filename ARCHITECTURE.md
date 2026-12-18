@@ -64,9 +64,9 @@ If the combined document projection fails to parse (e.g., an intentional syntax 
 ### 2.2 Inline Suppressions
 
 Authors can silence intentional exceptions using standard line comments:
-- `# statci-ignore` — suppresses all rules on that line.
-- `# statci-ignore: rule_a, rule_b` — suppresses specific rule IDs on that line.
-- `# statci-ignore-next-line` / `# statci-ignore-next-line: rule_a` — suppresses the immediately following line.
+- `# statci-ignore`: suppresses all rules on that line.
+- `# statci-ignore: rule_a, rule_b`: suppresses specific rule IDs on that line.
+- `# statci-ignore-next-line` / `# statci-ignore-next-line: rule_a`: suppresses the immediately following line.
 
 ### 2.3 Extensible Rule Engine & Built-in Rules
 

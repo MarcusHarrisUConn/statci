@@ -38,7 +38,7 @@ unit in the last reported decimal place are flagged as \code{"warn"}
 when multiple models are provided.}
 
 \item{format}{Document format: \code{"auto"} (detects LaTeX commands
-automatically), \code{"markdown"} (Quarto/RMarkdown), or \code{"tex"} (LaTeX).}
+automatically), \code{"markdown"} (Quarto/R Markdown), or \code{"tex"} (LaTeX).}
 
 \item{check_internal}{Logical; if \code{TRUE} (default), run interval-arithmetic
 internal consistency checks (\code{t} vs \code{b / SE}, \verb{95\% CI} midpoint & width
