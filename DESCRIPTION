@@ -1,22 +1,24 @@
 Package: statci
 Title: Statistical Verification, Calibration, and Manuscript Auditing
-Version: 0.6.0
+Version: 0.7.0
 Authors@R: 
     person("Marcus", "Harris", , "marcus.harris.uconn@gmail.com", role = c("aut", "cre", "cph"))
 Description: Provides automated continuous integration and verification workflows
-    for statistical R pipelines and manuscripts. Includes a 20-rule abstract
+    for statistical R pipelines and manuscripts. Includes a 24-rule abstract
     syntax tree statistical linter for R scripts, 'Quarto', and 'R Markdown'
-    documents with incremental 'Git' diff pull-request linting and Static
-    Analysis Results Interchange Format 2.1.0 export. Supports Monte Carlo
-    estimator calibration with exact binomial intervals following Clopper and
-    Pearson (1934) <doi:10.1093/biomet/26.4.404>, simulation-based calibration
-    following Talts et al. (2018) <doi:10.48550/arXiv.1804.06788>, power-curve
-    auditing, and parallel random number generator invariance testing. Also
-    provides a manuscript-to-model consistency auditor for 'Quarto',
-    'R Markdown', and 'LaTeX' prose and tables, an adversarial sensitivity and
-    multiverse specification-curve robustness suite, project configuration
-    orchestration, standalone Hypertext Markup Language ('HTML') and 'Markdown'
-    audit reports, and a 'GitHub Actions' workflow generator.
+    documents with incremental 'Git' diff pull-request linting, pre-commit
+    hooks, status badges, and Static Analysis Results Interchange Format 2.1.0
+    export. Supports Monte Carlo estimator calibration with exact binomial
+    intervals following Clopper and Pearson (1934)
+    <doi:10.1093/biomet/26.4.404>, simulation-based calibration following
+    Talts et al. (2018) <doi:10.48550/arXiv.1804.06788>, power-curve auditing,
+    and parallel random number generator invariance testing. Also provides a
+    manuscript-to-model consistency auditor for 'Quarto', 'R Markdown', and
+    'LaTeX' prose and tables, an adversarial sensitivity and multiverse
+    specification-curve robustness suite, project configuration orchestration,
+    standalone Hypertext Markup Language ('HTML') and 'Markdown' audit reports,
+    a 'GitHub Actions' workflow generator, and an interactive 'Shiny'
+    verification workbench.
 License: MIT + file LICENSE
 URL: https://marcusharrisphd.com/statci/, https://github.com/MarcusHarrisUConn/statci
 BugReports: https://github.com/MarcusHarrisUConn/statci/issues
@@ -38,10 +40,12 @@ Imports:
     xmlparsedata,
     yaml
 Suggests: 
+    bslib,
     ggplot2,
     knitr,
     lme4,
     rmarkdown,
+    shiny,
     testthat (>= 3.0.0)
 VignetteBuilder: knitr
 Config/testthat/edition: 3

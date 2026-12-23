@@ -6,7 +6,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-264653.svg)](https://marcusharrisphd.com/statci/LICENSE-text.html)
 <!-- badges: end -->
 
-> **Automated statistical verification and CI/CD for R:** 20-rule AST methodological linter with incremental Git-diff PR linting & SARIF 2.1.0 export, Simulation-Based Calibration (SBC) & power-curve fuzzing, parallel RNG invariance testing, Quarto/R Markdown/LaTeX manuscript auditing, adversarial sensitivity, and multiverse specification-curve robustness suites.
+> **Automated statistical verification and CI/CD for R:** 24-rule AST methodological linter with incremental Git-diff PR linting, pre-commit hooks, status badges, and SARIF 2.1.0 export, Simulation-Based Calibration (SBC) and power-curve fuzzing, parallel RNG invariance testing, Quarto/R Markdown/LaTeX manuscript auditing, adversarial sensitivity, multiverse specification-curve robustness suites, and an interactive `bslib`/`shiny` workbench.
 
 **Documentation:** [https://marcusharrisphd.com/statci/](https://marcusharrisphd.com/statci/)
 
@@ -35,7 +35,7 @@ remotes::install_github("MarcusHarrisUConn/statci")
 
 ### 1. AST-Based Statistical Linter & Incremental PR Diff Linting (`stat_lint()`, `stat_lint_dir()`, `stat_lint_diff()`, `export_statci_sarif()`)
 
-Parses `.R`, `.qmd`, and `.Rmd` files into full XML abstract syntax trees (preserving exact original line numbers and cross-chunk scope in Quarto/R Markdown documents) and evaluates **20 built-in methodological rules** plus user-registered custom rules (`new_stat_rule()`, `register_stat_rule()`):
+Parses `.R`, `.qmd`, and `.Rmd` files into full XML abstract syntax trees (preserving exact original line numbers and cross-chunk scope in Quarto/R Markdown documents) and evaluates **24 built-in methodological rules** plus user-registered custom rules (`new_stat_rule()`, `register_stat_rule()`):
 
 | Rule ID | Severity | Hazard Detected |
 |---|---|---|
@@ -59,6 +59,10 @@ Parses `.R`, `.qmd`, and `.Rmd` files into full XML abstract syntax trees (prese
 | `short_logical_literal` | `warning` | Mutable `T`/`F` symbols instead of `TRUE`/`FALSE` |
 | `cor_without_use_arg` | `info` | `cor()`/`cov()` called without explicit `use =` missing-data handling |
 | `absolute_path_in_script` | `warning` | Hardcoded non-portable paths (`/Users/...`, `C:\...`, `~/...`) breaking CI |
+| `equality_with_na` | `error` | Direct `x == NA` or `x != NA` comparisons that always evaluate to `NA` instead of `is.na(x)` |
+| `stepwise_selection_bias` | `warning` | Automated `step()` or `MASS::stepAIC()` variable selection without train/test splitting or CV (post-selection p-value inflation) |
+| `unscaled_regularization` | `warning` | Penalized regression (`glmnet`, `ncvreg`, `grpreg`) called with `standardize = FALSE` on unscaled predictors |
+| `post_treatment_control` | `warning` | Conditioning on post-treatment mediators or outcomes (`post_*`, `followup_*`, `mediator_*`, `outcome_*`) alongside treatment |
 
 ```r
 library(statci)
@@ -144,19 +148,28 @@ mv <- audit_multiverse(
 plot(mv)
 ```
 
-### 5. Declarative Config, Unified Reports & GitHub Actions (`read_statci_config()`, `statci_audit_project()`, `use_statci_github_action()`)
+### 5. Declarative Config, Unified Reports, Pre-Commit Hooks, Badges & Shiny Workbench (`statci_audit_project()`, `use_statci_github_action()`, `use_statci_precommit()`, `statci_badge()`, `run_statci_app()`)
 
 ```r
 # Run full project audit driven by .statci.yml
 rep <- statci_audit_project(".", enforce_gate = TRUE)
 
+# Generate a standalone SVG or Markdown CI status badge
+statci_badge(rep, format = "markdown")
+
+# Install an executable .git/hooks/pre-commit hook running stat_lint_diff()
+use_statci_precommit(fail_on = "error")
+
 # Generate hardened .github/workflows/statci.yaml with optional SARIF upload
 use_statci_github_action(lint_paths = c("R", "analysis"), upload_sarif = TRUE)
+
+# Launch the interactive bslib/Shiny verification workbench
+run_statci_app()
 ```
 
 ## Documentation & Guides
 
-- `vignette("getting-started", package = "statci")`: AST linting, 20 rules, custom rules, and reports.
+- `vignette("getting-started", package = "statci")`: AST linting, 24 rules, custom rules, and reports.
 - `vignette("calibration-and-robustness", package = "statci")`: Estimator calibration, SBC, power curves, parallel RNG invariance, and adversarial sensitivity.
 - `vignette("manuscript-auditing", package = "statci")`: Auditing Quarto/R Markdown/LaTeX prose, tables, APA tests, and internal arithmetic.
 - `vignette("multiverse-and-pr-diffs", package = "statci")`: Multiverse specification curves (`audit_multiverse()`), incremental PR diff linting (`stat_lint_diff()`), and data-integrity AST rules.

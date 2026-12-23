@@ -27,6 +27,7 @@ hardcoded
 Hardcoded
 HIPAA
 HPC
+io
 IRB
 L'Ecuyer
 lintable
@@ -47,6 +48,7 @@ PII
 pkgdown
 positionally
 PPI
+pre
 Pre
 rcapsule
 ReDoS

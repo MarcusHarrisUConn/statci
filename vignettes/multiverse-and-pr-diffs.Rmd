@@ -19,9 +19,9 @@ knitr::opts_chunk$set(
 Real-world statistical repositories face two recurring engineering challenges:
 
 1. **Analytical fragility ("garden of forking paths")**: A focal effect may depend heavily on seemingly arbitrary researcher degrees of freedom, such as outlier trimming rules, covariate sets, missing-data handling, or predictor transformations.
-2. **Legacy repository adoption**: Adding a strict 20-rule statistical linter to a multi-year research repository can flood pull requests with hundreds of untouched legacy findings unless linting is scoped incrementally to changed lines.
+2. **Legacy repository adoption**: Adding a strict 24-rule statistical linter to a multi-year research repository can flood pull requests with hundreds of untouched legacy findings unless linting is scoped incrementally to changed lines.
 
-This vignette demonstrates how `statci` solves both problems with `audit_multiverse()`, `stat_lint_diff()`, and its 20 built-in AST statistical lint rules.
+This vignette demonstrates how `statci` solves both problems with `audit_multiverse()`, `stat_lint_diff()`, and its 24 built-in AST statistical lint rules.
 
 ```{r setup}
 library(statci)
@@ -197,7 +197,7 @@ unlink(tmp_dir, recursive = TRUE)
 
 ## 3. Silent Data-Integrity AST Rules (20 Built-In Rules)
 
-`statci` ships **20 built-in AST lint rules**. Three high-impact data-integrity rules catch silent statistical bugs that never raise R errors:
+`statci` ships **24 built-in AST lint rules**. Three high-impact data-integrity rules catch silent statistical bugs that never raise R errors:
 
 1. **`unverified_merge_cardinality`**: Flags `dplyr::left_join()`, `inner_join()`, `full_join()`, `right_join()`, and base `merge()` calls that neither declare `relationship = ...` nor verify `nrow()` before/after joining, protecting against silent many-to-many row duplication that inflates sample sizes and shrinks standard errors.
 2. **`missing_drop_false_matrix`**: Flags 2D matrix/array subsetting such as `X[, cols]` or `X[idx, ]` lacking `drop = FALSE`, which silently collapses 1-row or 1-column subsets to atomic vectors and breaks downstream matrix algebra (`%*%`, `solve()`, `crossprod()`).
@@ -221,7 +221,7 @@ stat_lint_text(
 )
 ```
 
-Once you explicitly guard join cardinality, preserve matrix dimensions with `drop = FALSE`, and audit missingness before summarizing, all 20 built-in rules pass cleanly:
+Once you explicitly guard join cardinality, preserve matrix dimensions with `drop = FALSE`, and audit missingness before summarizing, all 24 built-in rules pass cleanly:
 
 ```{r new-rules-clean}
 guarded_code <- '

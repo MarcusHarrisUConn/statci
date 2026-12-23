@@ -233,3 +233,196 @@ use_statci_github_action <- function(path = ".",
   writeLines(yaml_lines, con = dest, useBytes = TRUE)
   invisible(normalizePath(dest, winslash = "/", mustWork = FALSE))
 }
+
+#' Install a Git pre-commit hook running `statci::stat_lint_diff()`
+#'
+#' Installs an executable `.git/hooks/pre-commit` shell hook inside a Git
+#' repository that runs [stat_lint_diff()] on staged `.R`, `.Rmd`, and `.qmd`
+#' changes prior to every commit. All paths are validated against symlink
+#' escapes and directory traversal using internal canonical path containment checks.
+#'
+#' @param path Root directory of a Git repository containing a `.git`
+#'   directory (default `"."`).
+#' @param fail_on Severity threshold that blocks a commit: `"error"` (default;
+#'   blocks on error findings), `"warning"` (blocks on errors or warnings), or
+#'   `"info"` (blocks on any finding). Also accepts report gate aliases
+#'   `"fail"` (same as `"error"`) and `"warn"` (same as `"warning"`).
+#' @param overwrite Logical; overwrite an existing `.git/hooks/pre-commit`
+#'   hook? Default `FALSE`.
+#'
+#' @return Invisibly returns the normalized path to the installed pre-commit
+#'   hook file.
+#' @export
+#'
+#' @examples
+#' tmp <- tempfile("statci_precommit_")
+#' dir.create(file.path(tmp, ".git", "hooks"), recursive = TRUE)
+#' hook <- use_statci_precommit(path = tmp, fail_on = "error")
+#' file.exists(hook)
+#' unlink(tmp, recursive = TRUE)
+use_statci_precommit <- function(path = ".",
+                                 fail_on = c("error", "warning", "info", "fail", "warn"),
+                                 overwrite = FALSE) {
+  fail_on <- match.arg(fail_on)
+  threshold <- switch(
+    fail_on,
+    fail = "error",
+    warn = "warning",
+    fail_on
+  )
+  validate_existing_dir(path, arg = "path")
+
+  git_dir <- validate_contained_dest(path, ".git", arg = "path")
+  if (!dir.exists(git_dir)) {
+    rlang::abort(paste0(
+      "Directory `", path, "` does not contain a `.git` directory; initialize Git first."
+    ))
+  }
+
+  dest <- validate_contained_dest(path, ".git/hooks/pre-commit", arg = "hook_path")
+  if (file.exists(dest) && !isTRUE(overwrite)) {
+    rlang::abort(paste0(
+      "Pre-commit hook already exists: `", dest, "`. Set `overwrite = TRUE` to replace it."
+    ))
+  }
+
+  hooks_dir <- dirname(dest)
+  if (!dir.exists(hooks_dir)) {
+    dir.create(hooks_dir, recursive = TRUE, showWarnings = FALSE)
+  }
+
+  hook_lines <- c(
+    "#!/bin/sh",
+    "# Installed by statci::use_statci_precommit()",
+    "set -eu",
+    "",
+    "if ! command -v Rscript >/dev/null 2>&1; then",
+    "  echo \"[statci pre-commit] Rscript not found on PATH; skipping check.\" >&2",
+    "  exit 0",
+    "fi",
+    "",
+    paste0("STATCI_PRECOMMIT_FAIL_ON='", threshold, "'"),
+    "export STATCI_PRECOMMIT_FAIL_ON",
+    "",
+    "Rscript --vanilla -e '",
+    "  if (!requireNamespace(\"statci\", quietly = TRUE)) {",
+    "    message(\"[statci pre-commit] Package statci is not installed; skipping check.\")",
+    "    quit(status = 0L)",
+    "  }",
+    "  thr <- Sys.getenv(\"STATCI_PRECOMMIT_FAIL_ON\", unset = \"error\")",
+    "  res <- statci::stat_lint_diff(path = \".\", staged = TRUE)",
+    "  n_err <- as.integer(res$summary$n_error)",
+    "  n_warn <- as.integer(res$summary$n_warning)",
+    "  n_all <- as.integer(res$summary$n_findings)",
+    "  failed <- if (thr == \"info\") n_all > 0L else if (thr == \"warning\") (n_err + n_warn) > 0L else n_err > 0L",
+    "  if (n_all > 0L) print(res)",
+    "  if (failed) {",
+    "    message(\"[statci pre-commit] Commit blocked (threshold: \", thr, \"). Fix staged findings or commit with --no-verify.\")",
+    "    quit(status = 1L)",
+    "  }",
+    "'"
+  )
+
+  writeLines(hook_lines, con = dest, useBytes = TRUE)
+  tryCatch(Sys.chmod(dest, mode = "0755"), error = function(e) NULL)
+  invisible(normalizePath(dest, winslash = "/", mustWork = FALSE))
+}
+
+#' Generate a CI status badge for a `statci` verification report
+#'
+#' Produces a crisp standalone SVG status badge (with zero external network
+#' calls), a Shields.io badge URL, or a Markdown image snippet reflecting the
+#' pass/warn/fail status of any `statci` report or audit object.
+#'
+#' @param report A `statci_report`, `statci_lint`, or any `statci` audit object
+#'   containing a `$status` field (`"pass"`, `"warn"`, `"fail"`), or a
+#'   character scalar status string directly.
+#' @param format Output format: `"markdown"` (default), `"svg"` (self-contained
+#'   SVG markup), or `"url"` (Shields.io SVG URL).
+#' @param label Left-hand badge label text (default `"statci"`). Strictly
+#'   escaped against HTML/SVG injection.
+#'
+#' @return A character scalar containing the Markdown badge, standalone SVG
+#'   markup, or badge URL.
+#' @export
+#'
+#' @examples
+#' res <- stat_lint_text("set.seed(1)\nx <- rnorm(10)\n")
+#' rep <- statci_report(lint = res)
+#' statci_badge(rep, format = "markdown")
+#' statci_badge(rep, format = "url")
+#' svg <- statci_badge(rep, format = "svg", label = "statci audit")
+#' grepl("^<svg ", svg)
+statci_badge <- function(report,
+                         format = c("markdown", "svg", "url"),
+                         label = "statci") {
+  format <- match.arg(format)
+  label <- assert_clean_scalar_string(label, "label")
+
+  status_val <- if (is.character(report) && length(report) == 1L && !is.na(report)) {
+    tolower(trimws(report))
+  } else if (is.list(report) && !is.null(report$status) &&
+             is.character(report$status) && length(report$status) == 1L) {
+    tolower(trimws(report$status))
+  } else {
+    rlang::abort(
+      "`report` must be a `statci` audit/report object with a `$status` field, or one of `'pass'`, `'warn'`, `'fail'`."
+    )
+  }
+
+  if (!(status_val %in% c("pass", "warn", "fail"))) {
+    rlang::abort(paste0("Unrecognized status `", status_val, "`; expected `'pass'`, `'warn'`, or `'fail'`."))
+  }
+
+  status_msg <- switch(status_val, pass = "passing", warn = "warning", fail = "failing")
+  color_hex <- switch(status_val, pass = "16a34a", warn = "d97706", fail = "dc2626")
+
+  if (format == "svg") {
+    lbl_esc <- html_escape_strict(label)
+    msg_esc <- html_escape_strict(status_msg)
+    left_w <- max(48L, as.integer(nchar(label) * 7L + 16L))
+    right_w <- max(58L, as.integer(nchar(status_msg) * 7L + 16L))
+    total_w <- left_w + right_w
+    left_cx <- sprintf("%.1f", left_w / 2)
+    right_cx <- sprintf("%.1f", left_w + right_w / 2)
+
+    return(paste0(
+      "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"", total_w,
+      "\" height=\"20\" role=\"img\" aria-label=\"", lbl_esc, ": ", msg_esc, "\">",
+      "<title>", lbl_esc, ": ", msg_esc, "</title>",
+      "<linearGradient id=\"s\" x2=\"0\" y2=\"100%\">",
+      "<stop offset=\"0\" stop-color=\"#fff\" stop-opacity=\".15\"/>",
+      "<stop offset=\"1\" stop-opacity=\".15\"/>",
+      "</linearGradient>",
+      "<clipPath id=\"r\"><rect width=\"", total_w, "\" height=\"20\" rx=\"3\" fill=\"#fff\"/></clipPath>",
+      "<g clip-path=\"url(#r)\">",
+      "<rect width=\"", left_w, "\" height=\"20\" fill=\"#334155\"/>",
+      "<rect x=\"", left_w, "\" width=\"", right_w, "\" height=\"20\" fill=\"#", color_hex, "\"/>",
+      "<rect width=\"", total_w, "\" height=\"20\" fill=\"url(#s)\"/>",
+      "</g>",
+      "<g fill=\"#fff\" text-anchor=\"middle\" font-family=\"Verdana,Geneva,DejaVu Sans,sans-serif\" font-size=\"11\">",
+      "<text x=\"", left_cx, "\" y=\"15\" fill=\"#010101\" fill-opacity=\".3\">", lbl_esc, "</text>",
+      "<text x=\"", left_cx, "\" y=\"14\">", lbl_esc, "</text>",
+      "<text x=\"", right_cx, "\" y=\"15\" fill=\"#010101\" fill-opacity=\".3\">", msg_esc, "</text>",
+      "<text x=\"", right_cx, "\" y=\"14\">", msg_esc, "</text>",
+      "</g></svg>"
+    ))
+  }
+
+  shields_enc <- function(s) {
+    s <- gsub("-", "--", s, fixed = TRUE)
+    s <- gsub("_", "__", s, fixed = TRUE)
+    utils::URLencode(s, reserved = TRUE)
+  }
+  badge_url <- paste0(
+    "https://img.shields.io/badge/",
+    shields_enc(label), "-", shields_enc(status_msg), "-", color_hex, ".svg"
+  )
+
+  if (format == "url") {
+    return(badge_url)
+  }
+
+  alt_clean <- gsub("\\[|\\]", "", md_escape_cell(paste0(label, ": ", status_msg)))
+  paste0("![", alt_clean, "](", badge_url, ")")
+}

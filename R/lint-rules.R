@@ -1,4 +1,4 @@
-# Statistical lint rule S3 constructor, registry, and 20 built-in AST rules
+# Statistical lint rule S3 constructor, registry, and 24 built-in AST rules
 
 .statci_rule_registry <- new.env(parent = emptyenv())
 
@@ -235,12 +235,16 @@ default_rule_ids <- function() {
     "global_seed_override_in_fn",
     "short_logical_literal",
     "cor_without_use_arg",
-    "absolute_path_in_script"
+    "absolute_path_in_script",
+    "equality_with_na",
+    "stepwise_selection_bias",
+    "unscaled_regularization",
+    "post_treatment_control"
   )
 }
 
 # ===========================================================================
-# Built-in Rule Implementations (20 AST Rules)
+# Built-in Rule Implementations (24 AST Rules)
 # ===========================================================================
 
 # 1. unseeded_randomness
@@ -1977,6 +1981,275 @@ check_implicit_na_rm_masking <- function(ctx) {
   findings
 }
 
+# 21. equality_with_na
+check_equality_with_na <- function(ctx) {
+  na_literals <- c("NA", "NA_integer_", "NA_real_", "NA_complex_", "NA_character_")
+  is_na_literal_expr <- function(nd) {
+    if (is.null(nd) || xml2::xml_name(nd) != "expr") return(FALSE)
+    ch <- xml2::xml_children(nd)
+    length(ch) == 1L &&
+      xml2::xml_name(ch[[1L]]) == "NUM_CONST" &&
+      trimws(xml2::xml_text(ch[[1L]])) %in% na_literals
+  }
+
+  findings <- list()
+  for (u in ctx$units) {
+    eq_nodes <- xml2::xml_find_all(u$xml, ".//expr[EQ or NE]")
+    for (nd in eq_nodes) {
+      ch <- xml2::xml_children(nd)
+      if (length(ch) != 3L) next
+      op_nm <- xml2::xml_name(ch[[2L]])
+      if (!(op_nm %in% c("EQ", "NE"))) next
+      lhs <- ch[[1L]]
+      rhs <- ch[[3L]]
+      if (is_na_literal_expr(lhs) || is_na_literal_expr(rhs)) {
+        op_txt <- xml2::xml_text(ch[[2L]])
+        ln <- ast_line(nd, u$line_offset)
+        findings[[length(findings) + 1L]] <- make_finding(
+          ctx, ln, ast_col(nd),
+          paste0(
+            "Direct `", op_txt, "` comparison against `NA` (`", trimws(xml2::xml_text(nd)),
+            "`) always evaluates to `NA` instead of `TRUE`/`FALSE`; use `is.na()` or `!is.na()`."
+          )
+        )
+      }
+    }
+  }
+  findings
+}
+
+# 22. stepwise_selection_bias
+check_stepwise_selection_bias <- function(ctx) {
+  step_fns <- c(
+    "step", "stepAIC", "stepwise", "regsubsets", "bestglm", "glmulti",
+    "ols_step_both_p", "ols_step_forward_p", "ols_step_backward_p",
+    "ols_step_both_aic", "ols_step_forward_aic", "ols_step_backward_aic"
+  )
+  val_fns <- c(
+    "initial_split", "group_initial_split", "vfold_cv", "createDataPartition",
+    "createFolds", "trainControl", "cv.glmnet", "boot", "bootstraps",
+    "validate", "calibrate"
+  )
+  train_tok_pat <- "(^|_)(train|trn|training|cv_fold|split|holdout)(_|$)"
+
+  has_formal_validation <- FALSE
+  split_syms <- character(0)
+  model_train_flags <- list()
+  for (u in ctx$units) {
+    calls <- ast_fn_calls_in(u$xml)
+    if (any(calls %in% val_fns)) {
+      has_formal_validation <- TRUE
+      break
+    }
+    for (sc in ast_calls(u$xml, c("sample", "sample.int"))) {
+      assigned <- ast_assigned_var(sc)
+      if (!is.na(assigned) && grepl(train_tok_pat, assigned, ignore.case = TRUE)) {
+        split_syms <- unique(c(split_syms, assigned, ast_symbols(sc)))
+      }
+    }
+    for (a in ast_assignments(u$xml, u$line_offset)) {
+      if (any(grepl(train_tok_pat, a$rhs_symbols, ignore.case = TRUE)) ||
+          length(intersect(a$rhs_symbols, split_syms)) > 0L) {
+        model_train_flags[[a$lhs_root]] <- TRUE
+      }
+    }
+  }
+
+  if (has_formal_validation) return(list())
+
+  findings <- list()
+  for (u in ctx$units) {
+    for (nd in ast_calls(u$xml, step_fns)) {
+      fn <- ast_call_name(nd)
+      syms <- ast_symbols(nd)
+      if (any(grepl(train_tok_pat, syms, ignore.case = TRUE))) next
+      if (any(syms %in% names(model_train_flags))) next
+      ln <- ast_line(nd, u$line_offset)
+      findings[[length(findings) + 1L]] <- make_finding(
+        ctx, ln, ast_col(nd),
+        paste0(
+          "Automated stepwise selection (`", fn, "()`) without an explicit train/test split or ",
+          "cross-validation causes post-selection bias and anti-conservative p-value inflation."
+        )
+      )
+    }
+  }
+  findings
+}
+
+# 23. unscaled_regularization
+check_unscaled_regularization <- function(ctx) {
+  pen_fns <- c(
+    "glmnet", "cv.glmnet", "ncvreg", "cv.ncvreg", "grpreg", "cv.grpreg",
+    "biglasso", "cv.biglasso", "gglasso", "cv.gglasso", "penalized", "oem", "cv.oem"
+  )
+  scale_fns <- c("scale", "preProcess", "step_normalize", "step_scale")
+
+  # Track variables explicitly standardized prior to penalized model fitting
+  scaled_vars <- list()
+  for (u in ctx$units) {
+    for (a in ast_assignments(u$xml, u$line_offset)) {
+      if (any(ast_fn_calls_in(a$rhs_node) %in% scale_fns)) {
+        scaled_vars[[a$lhs_root]] <- min(scaled_vars[[a$lhs_root]] %||% Inf, a$line)
+      }
+    }
+  }
+
+  findings <- list()
+  for (u in ctx$units) {
+    for (nd in ast_calls(u$xml, pen_fns)) {
+      fn <- ast_call_name(nd)
+      args <- ast_call_args(nd)
+      std_arg <- Filter(function(a) identical(a$name, "standardize"), args)
+      if (length(std_arg) == 0L) next
+      val_txt <- trimws(std_arg[[1L]]$text)
+      if (!(val_txt %in% c("FALSE", "F"))) next
+
+      ln <- ast_line(nd, u$line_offset)
+      # Exempt if the design matrix argument `x` (or 1st positional arg) was explicitly scaled earlier
+      x_arg <- Filter(function(a) identical(a$name, "x"), args)
+      if (length(x_arg) == 0L) {
+        pos_args <- Filter(function(a) is.na(a$name), args)
+        if (length(pos_args) >= 1L) x_arg <- list(pos_args[[1L]])
+      }
+      x_expr <- if (length(x_arg) >= 1L) x_arg[[1L]]$expr else ast_piped_lhs(nd)
+      is_prescaled <- FALSE
+      if (!is.null(x_expr)) {
+        if (any(ast_fn_calls_in(x_expr) %in% scale_fns)) {
+          is_prescaled <- TRUE
+        } else {
+          x_syms <- ast_symbols(x_expr)
+          for (xs in x_syms) {
+            if (!is.null(scaled_vars[[xs]]) && scaled_vars[[xs]] <= ln) {
+              is_prescaled <- TRUE
+              break
+            }
+          }
+        }
+      }
+      if (is_prescaled) next
+
+      findings[[length(findings) + 1L]] <- make_finding(
+        ctx, ln, ast_col(nd),
+        paste0(
+          "`", fn, "(..., standardize = ", val_txt, ")` disables predictor standardization ",
+          "without a prior `scale()` step, causing scale-dependent shrinkage distortion across covariates."
+        )
+      )
+    }
+  }
+  findings
+}
+
+# 24. post_treatment_control
+check_post_treatment_control <- function(ctx) {
+  model_fns <- c(
+    "lm", "glm", "lmer", "glmer", "lme", "nlme", "glmmTMB", "brm",
+    "lm_robust", "feols", "fixest", "coxph", "polr", "rq", "gam",
+    "svyglm", "rlm", "lmrob", "gls"
+  )
+  treat_pat <- "(^|_)(treat|treated|treatment|arm|trt|tx|intervention|assigned_treat)(_|$)"
+  post_pat <- "^(post_|followup_|follow_up_|mediator_|med_|outcome_|endline_|midline_|posttreat)|_(post|followup|mediator|outcome)$"
+  pre_pat <- "^(pre_|baseline_|bl_|t0_|prior_|initial_)"
+
+  # Extract predictor symbols from the RHS of a formula node, excluding random-effect grouping factors after `|`
+  extract_rhs_predictors <- function(f_node) {
+    if (is.null(f_node)) return(character(0))
+    # Locate top-level OP-TILDE
+    tilde_expr <- NULL
+    if (xml2::xml_name(f_node) == "expr" &&
+        !inherits(xml2::xml_find_first(f_node, "./OP-TILDE"), "xml_missing")) {
+      tilde_expr <- f_node
+    } else {
+      t_nodes <- xml2::xml_find_all(f_node, ".//expr[OP-TILDE]")
+      if (length(t_nodes) >= 1L) tilde_expr <- t_nodes[[1L]]
+    }
+    if (is.null(tilde_expr)) return(character(0))
+    ch <- xml2::xml_children(tilde_expr)
+    t_pos <- which(xml2::xml_name(ch) == "OP-TILDE")[1L]
+    if (is.na(t_pos) || t_pos >= length(ch)) return(character(0))
+    rhs_node <- ch[[t_pos + 1L]]
+
+    # Collect XML paths of symbols appearing on the grouping side (RHS) of random-effect `|` bars
+    excl_paths <- character(0)
+    or_exprs <- xml2::xml_find_all(rhs_node, ".//expr[OR]")
+    for (oe in or_exprs) {
+      och <- xml2::xml_children(oe)
+      or_pos <- which(xml2::xml_name(och) == "OR")[1L]
+      if (!is.na(or_pos) && or_pos < length(och)) {
+        grp_syms <- xml2::xml_find_all(och[[or_pos + 1L]], ".//SYMBOL")
+        if (length(grp_syms) > 0L) {
+          excl_paths <- c(excl_paths, vapply(grp_syms, xml2::xml_path, character(1L)))
+        }
+      }
+    }
+
+    sym_nodes <- xml2::xml_find_all(rhs_node, ".//SYMBOL")
+    if (length(sym_nodes) == 0L) return(character(0))
+    keep <- !(vapply(sym_nodes, xml2::xml_path, character(1L)) %in% excl_paths)
+    unique(xml2::xml_text(sym_nodes[keep]))
+  }
+
+  # Track formula variables assigned before model calls (e.g., f <- y ~ treat + post_x)
+  formula_vars <- list()
+  for (u in ctx$units) {
+    for (a in ast_assignments(u$xml, u$line_offset)) {
+      if (!inherits(xml2::xml_find_first(a$rhs_node, ".//OP-TILDE"), "xml_missing")) {
+        formula_vars[[a$lhs_root]] <- a$rhs_node
+      }
+    }
+  }
+
+  findings <- list()
+  for (u in ctx$units) {
+    for (nd in ast_calls(u$xml, model_fns)) {
+      fn <- ast_call_name(nd)
+      args <- ast_call_args(nd)
+      f_arg <- Filter(function(a) identical(a$name, "formula") || identical(a$name, "fixed"), args)
+      f_node <- if (length(f_arg) >= 1L) {
+        f_arg[[1L]]$expr
+      } else {
+        pos_args <- Filter(function(a) is.na(a$name), args)
+        if (length(pos_args) >= 1L) pos_args[[1L]]$expr else NULL
+      }
+      if (is.null(f_node)) next
+
+      # Resolve symbol pointing to an assigned formula object
+      if (inherits(xml2::xml_find_first(f_node, ".//OP-TILDE"), "xml_missing")) {
+        f_syms <- ast_symbols(f_node)
+        if (length(f_syms) == 1L && !is.null(formula_vars[[f_syms[1L]]])) {
+          f_node <- formula_vars[[f_syms[1L]]]
+        } else {
+          next
+        }
+      }
+
+      rhs_syms <- extract_rhs_predictors(f_node)
+      if (length(rhs_syms) < 2L) next
+
+      has_treat <- any(grepl(treat_pat, rhs_syms, ignore.case = TRUE))
+      if (!has_treat) next
+
+      post_hits <- rhs_syms[
+        grepl(post_pat, rhs_syms, ignore.case = TRUE) &
+          !grepl(pre_pat, rhs_syms, ignore.case = TRUE)
+      ]
+      if (length(post_hits) == 0L) next
+
+      ln <- ast_line(nd, u$line_offset)
+      findings[[length(findings) + 1L]] <- make_finding(
+        ctx, ln, ast_col(nd),
+        paste0(
+          "Potential post-treatment / collider bias in `", fn, "()`: formula controls for ",
+          paste0("`", post_hits, "`", collapse = ", "),
+          " alongside treatment; conditioning on post-treatment mediators or outcomes biases causal treatment effects."
+        )
+      )
+    }
+  }
+  findings
+}
+
 build_default_rules <- function() {
   list(
     new_stat_rule(
@@ -2158,6 +2431,42 @@ build_default_rules <- function() {
       description = "Machine-specific absolute paths fail on collaborators' machines and CI runners.",
       recommendation = "Use project-relative paths with file.path() or here::here().",
       check = check_absolute_path_in_script
+    ),
+    new_stat_rule(
+      id = "equality_with_na",
+      title = "Direct equality comparison with NA instead of is.na()",
+      severity = "error",
+      category = "hygiene",
+      description = "Comparing values with == NA or != NA always yields NA rather than TRUE or FALSE, silently breaking filters and branches.",
+      recommendation = "Replace x == NA with is.na(x) and x != NA with !is.na(x).",
+      check = check_equality_with_na
+    ),
+    new_stat_rule(
+      id = "stepwise_selection_bias",
+      title = "Stepwise selection post-selection inference and p-value inflation",
+      severity = "warning",
+      category = "inference",
+      description = "Automated stepwise selection (step(), MASS::stepAIC()) without train/test splitting or cross-validation inflates false positives and biases post-selection inference.",
+      recommendation = "Use explicit cross-validation, holdout validation, or penalized regression (e.g., glmnet::cv.glmnet()).",
+      check = check_stepwise_selection_bias
+    ),
+    new_stat_rule(
+      id = "unscaled_regularization",
+      title = "Penalized regression called with standardize = FALSE on unscaled predictors",
+      severity = "warning",
+      category = "modeling",
+      description = "Disabling standardization in glmnet/ncvreg/grpreg without prior predictor scaling causes scale-dependent shrinkage distortion.",
+      recommendation = "Keep standardize = TRUE (default) or explicitly scale predictors on the training split prior to fitting.",
+      check = check_unscaled_regularization
+    ),
+    new_stat_rule(
+      id = "post_treatment_control",
+      title = "Post-treatment mediator or outcome controlled alongside treatment",
+      severity = "warning",
+      category = "inference",
+      description = "Conditioning on post-treatment variables, mediators, or follow-up outcomes alongside treatment introduces post-treatment and collider bias.",
+      recommendation = "Include only pre-treatment covariates (e.g., baseline_* or pre_*) in total-effect models, or use a formal causal mediation estimator.",
+      check = check_post_treatment_control
     )
   )
 }

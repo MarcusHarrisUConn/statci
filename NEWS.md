@@ -1,3 +1,16 @@
+# statci 0.7.0
+
+## New Features
+- Expanded the built-in AST methodological linter from 20 to **24 built-in rules**, adding four high-impact statistical checks:
+  - `equality_with_na` (`error`): catches direct `x == NA` and `x != NA` (including typed `NA_*` literals) comparisons that silently return `NA` instead of `TRUE`/`FALSE`.
+  - `stepwise_selection_bias` (`warning`): catches automated `step()` and `MASS::stepAIC()` stepwise variable selection without explicit train/test splitting or cross-validation (post-selection bias and p-value inflation).
+  - `unscaled_regularization` (`warning`): catches penalized regression calls (`glmnet::glmnet()`, `cv.glmnet()`, `ncvreg()`, `grpreg()`, `biglasso()`) with explicit `standardize = FALSE` on unscaled predictors.
+  - `post_treatment_control` (`warning`): catches conditioning on post-treatment mediators or outcomes (`post_*`, `followup_*`, `mediator_*`, `outcome_*`) alongside treatment indicators in regression and mixed-model formulas while exempting pre-treatment baseline covariates (`baseline_*`, `pre_*`).
+- Added **Git pre-commit hook and CI status badge generators** (`R/github-action.R`):
+  - `use_statci_precommit()` installs a path-confined, symlink-checked executable `.git/hooks/pre-commit` script running `stat_lint_diff(staged = TRUE)` before commits.
+  - `statci_badge()` generates standalone offline SVG status badges (HTML/SVG-escaped), Shields.io URLs, or Markdown badge snippets for any `statci` report or audit object.
+- Added an **interactive `bslib`/Shiny Statistical CI/CD Workbench** (`statci_app()`, `run_statci_app()`, and `inst/shiny/app/app.R`), strictly guarded behind optional `Suggests` (`bslib`, `shiny`) with a Coral/Ember/Teal `zephyr` theme, top-right Light/Dark toggle, and 4 interactive tabs: 24-Rule AST Linter with SARIF 2.1.0 download, Manuscript Auditor, Multiverse Robustness with adaptive Light/Dark specification-curve plots, and Unified HTML Report & GitHub Actions CI Export.
+
 # statci 0.6.0
 
 ## Documentation, Branding & CRAN Submission Polish

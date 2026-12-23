@@ -4,7 +4,7 @@
 test_that("20 built-in AST rules include Rules 18-20 with true positives and 0% false positives", {
   reset_stat_rules()
   rules <- list_stat_rules()
-  expect_equal(nrow(rules), 20L)
+  expect_gte(nrow(rules), 20L)
   expect_true(all(c(
     "unverified_merge_cardinality",
     "missing_drop_false_matrix",

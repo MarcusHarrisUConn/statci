@@ -23,9 +23,11 @@ pipelines, methods packages, and Quarto/R Markdown/LaTeX manuscripts.
 \code{\link[=audit_manuscript_text]{audit_manuscript_text()}}.
 \item \strong{Adversarial Sensitivity & Multiverse Robustness}: \code{\link[=audit_sensitivity]{audit_sensitivity()}},
 \code{\link[=audit_multiverse]{audit_multiverse()}}.
-\item \strong{Orchestration, Reports & GitHub Actions}: \code{\link[=read_statci_config]{read_statci_config()}},
+\item \strong{Orchestration, Reports, Badges, Pre-Commit & Shiny Workbench}: \code{\link[=read_statci_config]{read_statci_config()}},
 \code{\link[=statci_audit_project]{statci_audit_project()}}, \code{\link[=statci_report]{statci_report()}}, \code{\link[=render_statci_report]{render_statci_report()}},
-\code{\link[=statci_check_gate]{statci_check_gate()}}, \code{\link[=use_statci_github_action]{use_statci_github_action()}}.
+\code{\link[=statci_check_gate]{statci_check_gate()}}, \code{\link[=use_statci_github_action]{use_statci_github_action()}},
+\code{\link[=use_statci_precommit]{use_statci_precommit()}}, \code{\link[=statci_badge]{statci_badge()}}, \code{\link[=statci_app]{statci_app()}},
+\code{\link[=run_statci_app]{run_statci_app()}}.
 }
 }
 

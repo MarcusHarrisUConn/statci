@@ -1,7 +1,7 @@
 ---
 title: "statci: Statistical CI/CD & Verification Field Guide"
 author: "Marcus Harris"
-date: "Version 0.6.0 (2026)"
+date: "Version 0.7.0 (2026)"
 output:
   pdf_document:
     toc: true
@@ -31,7 +31,7 @@ Quantitative research pipelines and statistical R packages frequently ship silen
 
 **`statci`** brings software-engineering-grade continuous integration and probabilistic verification to R scripts, Quarto/RMarkdown/LaTeX manuscripts, and custom statistical estimators across five integrated verification pillars:
 
-1. **AST-Based Statistical Linter & PR Diff Linting** (`stat_lint()`, `stat_lint_dir()`, `stat_lint_diff()`, 20 built-in rules + custom registry + SARIF 2.1.0 export).
+1. **AST-Based Statistical Linter & PR Diff Linting** (`stat_lint()`, `stat_lint_dir()`, `stat_lint_diff()`, 24 built-in rules + custom registry + pre-commit hooks + SARIF 2.1.0 export).
 2. **Estimator Calibration, SBC, Power-Curve & Parallel RNG Harness** (`audit_estimator()`, `audit_sbc()`, `audit_power_curve()`, `check_parallel_rng()`).
 3. **Manuscript-to-Code Consistency Auditor** (`audit_manuscript()` for `.qmd`, `.Rmd`, and `.tex` prose, tables, and internal APA arithmetic).
 4. **Adversarial Sensitivity & Multiverse Specification-Curve Suite** (`audit_sensitivity()`, `audit_multiverse()` covering winsorization, LOCO/LOO influence, missingness contrasts, bootstrap, and Cartesian specification curves).
@@ -41,7 +41,7 @@ Quantitative research pipelines and statistical R packages frequently ship silen
 
 `statci` parses R code and Quarto/RMarkdown chunks into full XML abstract syntax trees via `parse(keep.source = TRUE)`, `xmlparsedata`, and `xml2`. For `.qmd` and `.Rmd` files, blank-line-preserving document projection maintains exact 1-based original line numbers and cross-chunk scope awareness.
 
-## Built-in Methodological Rule Catalog (20 Rules)
+## Built-in Methodological Rule Catalog (24 Rules)
 
 ```{r rules-table, echo=FALSE}
 rt <- list_stat_rules()[, c("id", "severity", "category", "title")]

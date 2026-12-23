@@ -15,9 +15,11 @@
 #'   [audit_manuscript_text()].
 #' - **Adversarial Sensitivity & Multiverse Robustness**: [audit_sensitivity()],
 #'   [audit_multiverse()].
-#' - **Orchestration, Reports & GitHub Actions**: [read_statci_config()],
+#' - **Orchestration, Reports, Badges, Pre-Commit & Shiny Workbench**: [read_statci_config()],
 #'   [statci_audit_project()], [statci_report()], [render_statci_report()],
-#'   [statci_check_gate()], [use_statci_github_action()].
+#'   [statci_check_gate()], [use_statci_github_action()],
+#'   [use_statci_precommit()], [statci_badge()], [statci_app()],
+#'   [run_statci_app()].
 #'
 #' @keywords internal
 "_PACKAGE"
