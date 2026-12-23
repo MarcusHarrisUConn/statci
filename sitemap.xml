@@ -35,17 +35,21 @@
 <url><loc>https://marcusharrisphd.com/statci/reference/register_stat_rule.html</loc></url>
 <url><loc>https://marcusharrisphd.com/statci/reference/render_statci_report.html</loc></url>
 <url><loc>https://marcusharrisphd.com/statci/reference/reset_stat_rules.html</loc></url>
+<url><loc>https://marcusharrisphd.com/statci/reference/run_statci_app.html</loc></url>
 <url><loc>https://marcusharrisphd.com/statci/reference/stat_lint.html</loc></url>
 <url><loc>https://marcusharrisphd.com/statci/reference/stat_lint_diff.html</loc></url>
 <url><loc>https://marcusharrisphd.com/statci/reference/stat_lint_dir.html</loc></url>
 <url><loc>https://marcusharrisphd.com/statci/reference/stat_lint_text.html</loc></url>
 <url><loc>https://marcusharrisphd.com/statci/reference/statci-package.html</loc></url>
+<url><loc>https://marcusharrisphd.com/statci/reference/statci_app.html</loc></url>
 <url><loc>https://marcusharrisphd.com/statci/reference/statci_audit_project.html</loc></url>
+<url><loc>https://marcusharrisphd.com/statci/reference/statci_badge.html</loc></url>
 <url><loc>https://marcusharrisphd.com/statci/reference/statci_check_gate.html</loc></url>
 <url><loc>https://marcusharrisphd.com/statci/reference/statci_parallel_apply.html</loc></url>
 <url><loc>https://marcusharrisphd.com/statci/reference/statci_report.html</loc></url>
 <url><loc>https://marcusharrisphd.com/statci/reference/summary.statci_multiverse.html</loc></url>
 <url><loc>https://marcusharrisphd.com/statci/reference/unregister_stat_rule.html</loc></url>
 <url><loc>https://marcusharrisphd.com/statci/reference/use_statci_github_action.html</loc></url>
+<url><loc>https://marcusharrisphd.com/statci/reference/use_statci_precommit.html</loc></url>
 </urlset>
 

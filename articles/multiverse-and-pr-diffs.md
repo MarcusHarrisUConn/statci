@@ -7,7 +7,7 @@ challenges:
     may depend heavily on seemingly arbitrary researcher degrees of
     freedom, such as outlier trimming rules, covariate sets,
     missing-data handling, or predictor transformations.
-2.  **Legacy repository adoption**: Adding a strict 20-rule statistical
+2.  **Legacy repository adoption**: Adding a strict 24-rule statistical
     linter to a multi-year research repository can flood pull requests
     with hundreds of untouched legacy findings unless linting is scoped
     incrementally to changed lines.
@@ -15,7 +15,7 @@ challenges:
 This vignette demonstrates how `statci` solves both problems with
 [`audit_multiverse()`](https://marcusharrisphd.com/statci/reference/audit_multiverse.md),
 [`stat_lint_diff()`](https://marcusharrisphd.com/statci/reference/stat_lint_diff.md),
-and its 20 built-in AST statistical lint rules.
+and its 24 built-in AST statistical lint rules.
 
 ``` r
 
@@ -228,7 +228,7 @@ pr_diff <- paste(
 
 diff_res <- stat_lint_diff(path = tmp_dir, diff_text = pr_diff)
 diff_res
-#> [WARN] statci lint: 1 file(s), 20 rule(s) | 0 error(s), 1 warning(s), 0 info
+#> [WARN] statci lint: 1 file(s), 24 rule(s) | 0 error(s), 1 warning(s), 0 info
 #> WARN  legacy-pipeline.R:4:13 (equality_on_float): Exact floating-point
 #> comparison (`==`) on `mean(fresh_draw)==0.5`. Use `isTRUE(all.equal(...))` or
 #> `abs(a - b) < tol` instead.
@@ -269,7 +269,7 @@ stat_lint_diff(path = ".", base_ref = "origin/main", head_ref = "HEAD")
 
 ## 3. Silent Data-Integrity AST Rules (20 Built-In Rules)
 
-`statci` ships **20 built-in AST lint rules**. Three high-impact
+`statci` ships **24 built-in AST lint rules**. Three high-impact
 data-integrity rules catch silent statistical bugs that never raise R
 errors:
 
@@ -328,7 +328,7 @@ stat_lint_text(
 ```
 
 Once you explicitly guard join cardinality, preserve matrix dimensions
-with `drop = FALSE`, and audit missingness before summarizing, all 20
+with `drop = FALSE`, and audit missingness before summarizing, all 24
 built-in rules pass cleanly:
 
 ``` r
@@ -344,5 +344,5 @@ avg_score <- mean(joined$score, na.rm = TRUE)
 '
 
 stat_lint_text(guarded_code)
-#> [PASS] statci lint: 1 file(s), 20 rule(s) | 0 error(s), 0 warning(s), 0 info
+#> [PASS] statci lint: 1 file(s), 24 rule(s) | 0 error(s), 0 warning(s), 0 info
 ```

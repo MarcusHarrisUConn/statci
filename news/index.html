@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">statci</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.7.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -44,6 +44,29 @@
       <small>Source: <a href="https://github.com/MarcusHarrisUConn/statci/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.7.0" id="statci-070">statci 0.7.0<a class="anchor" aria-label="anchor" href="#statci-070"></a></h2>
+<div class="section level3">
+<h3 id="new-features-0-7-0">New Features<a class="anchor" aria-label="anchor" href="#new-features-0-7-0"></a></h3>
+<ul><li>Expanded the built-in AST methodological linter from 20 to <strong>24 built-in rules</strong>, adding four high-impact statistical checks:
+<ul><li>
+<code>equality_with_na</code> (<code>error</code>): catches direct <code>x == NA</code> and <code>x != NA</code> (including typed <code>NA_*</code> literals) comparisons that silently return <code>NA</code> instead of <code>TRUE</code>/<code>FALSE</code>.</li>
+<li>
+<code>stepwise_selection_bias</code> (<code>warning</code>): catches automated <code><a href="https://rdrr.io/r/stats/step.html" class="external-link">step()</a></code> and <code><a href="https://rdrr.io/pkg/MASS/man/stepAIC.html" class="external-link">MASS::stepAIC()</a></code> stepwise variable selection without explicit train/test splitting or cross-validation (post-selection bias and p-value inflation).</li>
+<li>
+<code>unscaled_regularization</code> (<code>warning</code>): catches penalized regression calls (<code>glmnet::glmnet()</code>, <code>cv.glmnet()</code>, <code>ncvreg()</code>, <code>grpreg()</code>, <code>biglasso()</code>) with explicit <code>standardize = FALSE</code> on unscaled predictors.</li>
+<li>
+<code>post_treatment_control</code> (<code>warning</code>): catches conditioning on post-treatment mediators or outcomes (<code>post_*</code>, <code>followup_*</code>, <code>mediator_*</code>, <code>outcome_*</code>) alongside treatment indicators in regression and mixed-model formulas while exempting pre-treatment baseline covariates (<code>baseline_*</code>, <code>pre_*</code>).</li>
+</ul></li>
+<li>Added <strong>Git pre-commit hook and CI status badge generators</strong> (<code>R/github-action.R</code>):
+<ul><li>
+<code><a href="../reference/use_statci_precommit.html">use_statci_precommit()</a></code> installs a path-confined, symlink-checked executable <code>.git/hooks/pre-commit</code> script running <code>stat_lint_diff(staged = TRUE)</code> before commits.</li>
+<li>
+<code><a href="../reference/statci_badge.html">statci_badge()</a></code> generates standalone offline SVG status badges (HTML/SVG-escaped), Shields.io URLs, or Markdown badge snippets for any <code>statci</code> report or audit object.</li>
+</ul></li>
+<li>Added an <strong>interactive <code>bslib</code>/Shiny Statistical CI/CD Workbench</strong> (<code><a href="../reference/statci_app.html">statci_app()</a></code>, <code><a href="../reference/run_statci_app.html">run_statci_app()</a></code>, and <code>inst/shiny/app/app.R</code>), strictly guarded behind optional <code>Suggests</code> (<code>bslib</code>, <code>shiny</code>) with a Coral/Ember/Teal <code>zephyr</code> theme, top-right Light/Dark toggle, and 4 interactive tabs: 24-Rule AST Linter with SARIF 2.1.0 download, Manuscript Auditor, Multiverse Robustness with adaptive Light/Dark specification-curve plots, and Unified HTML Report &amp; GitHub Actions CI Export.</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.6.0" id="statci-060">statci 0.6.0<a class="anchor" aria-label="anchor" href="#statci-060"></a></h2>
 <div class="section level3">

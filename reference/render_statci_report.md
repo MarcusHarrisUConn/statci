@@ -57,13 +57,13 @@ md <- render_statci_report(rep, format = "markdown")
 cat(md)
 #> # statci Statistical CI/CD Audit Report
 #> 
-#> **Overall Status:** **FAIL** | **Generated:** 2026-12-18 16:36:19 UTC | **statci:** v0.6.0
+#> **Overall Status:** **FAIL** | **Generated:** 2026-12-23 03:07:22 UTC | **statci:** v0.7.0
 #> 
 #> ## Executive Summary
 #> 
 #> | Section | Status | Checks | Passed | Warnings | Failures | Summary |
 #> | --- | --- | --- | --- | --- | --- | --- |
-#> | AST Statistical Linter | **FAIL** | 20 | 19 | 0 | 1 | 1 file(s), 1 finding(s) (1 error, 0 warning, 0 info) |
+#> | AST Statistical Linter | **FAIL** | 24 | 23 | 0 | 1 | 1 file(s), 1 finding(s) (1 error, 0 warning, 0 info) |
 #> 
 #> ## 1. AST Statistical Linter
 #> 

@@ -19,7 +19,7 @@ landing on added or modified lines."><meta property="og:image" content="https://
 
     <a class="navbar-brand me-2" href="../index.html">statci</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.7.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -163,7 +163,7 @@ confined inside <code>path</code> (blocking <code>..</code> path traversal and s
 <span class="r-in"><span><span class="co"># Line 1 (legacy unseeded rnorm) is untouched and ignored; only line 3 is flagged!</span></span></span>
 <span class="r-in"><span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu">stat_lint_diff</span><span class="op">(</span>path <span class="op">=</span> <span class="va">tmp</span>, diff_text <span class="op">=</span> <span class="va">diff_u</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">res</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">[PASS]</span> <span style="font-weight: bold;">statci lint</span>: 0 file(s), 20 rule(s) | 0 error(s), 0 warning(s), 0 info</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">[PASS]</span> <span style="font-weight: bold;">statci lint</span>: 0 file(s), 24 rule(s) | 0 error(s), 0 warning(s), 0 info</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/unlink.html" class="external-link">unlink</a></span><span class="op">(</span><span class="va">tmp</span>, recursive <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
 </code></pre></div>
     </div>

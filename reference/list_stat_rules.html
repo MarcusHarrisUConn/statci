@@ -9,7 +9,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">statci</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.7.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -79,37 +79,29 @@
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu">list_stat_rules</span><span class="op">(</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 20 × 6</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 24 × 6</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    id                         severity category title description recommendation</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                      <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>         </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span> unseeded_randomness        error    reprodu… Unse… <span style="color: #949494;">"</span>Random nu… <span style="color: #949494;">"</span>Call set.see…</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span> unsafe_parallel_rng        error    paralle… Unsa… <span style="color: #949494;">"</span>Parallel … <span style="color: #949494;">"</span>Use RNGkind(…</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span> duplicate_parallel_seed    error    paralle… Cons… <span style="color: #949494;">"</span>Resetting… <span style="color: #949494;">"</span>Seed once be…</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span> preprocessing_before_split error    data_le… Feat… <span style="color: #949494;">"</span>Scaling, … <span style="color: #949494;">"</span>Split the da…</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span> in_sample_prediction_eval  warning  data_le… Pred… <span style="color: #949494;">"</span>Evaluatin… <span style="color: #949494;">"</span>Evaluate pre…</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span> uncentered_mlm_interaction warning  modeling Unce… <span style="color: #949494;">"</span>Raw uncen… <span style="color: #949494;">"</span>Apply cluste…</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span> silent_listwise_mismatch   warning  modeling Pote… <span style="color: #949494;">"</span>Comparing… <span style="color: #949494;">"</span>Filter to co…</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span> silent_factor_drop         warning  modeling Sile… <span style="color: #949494;">"</span>Coercing … <span style="color: #949494;">"</span>Use as.numer…</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span> silent_na_coercion         warning  modeling Unch… <span style="color: #949494;">"</span>Coercing … <span style="color: #949494;">"</span>Verify coerc…</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span> unverified_merge_cardinal… warning  modeling Unve… <span style="color: #949494;">"</span>Calling m… <span style="color: #949494;">"</span>Pass relatio…</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">11</span> missing_drop_false_matrix  warning  modeling 2D c… <span style="color: #949494;">"</span>Subsettin… <span style="color: #949494;">"</span>Pass drop = …</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">12</span> implicit_na_rm_masking     warning  modeling Summ… <span style="color: #949494;">"</span>Discardin… <span style="color: #949494;">"</span>Audit or ass…</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">13</span> equality_on_float          warning  numerics Exac… <span style="color: #949494;">"</span>Exact == … <span style="color: #949494;">"</span>Use isTRUE(a…</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">14</span> unadjusted_multiple_testi… warning  inferen… Mult… <span style="color: #949494;">"</span>Running r… <span style="color: #949494;">"</span>Collect raw …</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">15</span> stepwise_selection_unvali… warning  inferen… Unva… <span style="color: #949494;">"</span>Automated… <span style="color: #949494;">"</span>Validate ste…</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">16</span> missing_convergence_check  warning  modeling Iter… <span style="color: #949494;">"</span>Mixed-eff… <span style="color: #949494;">"</span>Check lme4::…</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">17</span> global_seed_override_in_fn warning  reprodu… Glob… <span style="color: #949494;">"</span>Calling b… <span style="color: #949494;">"</span>Use withr::l…</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">18</span> short_logical_literal      warning  hygiene  Shor… <span style="color: #949494;">"</span>Unlike re… <span style="color: #949494;">"</span>Spell out TR…</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">19</span> cor_without_use_arg        info     modeling cor(… <span style="color: #949494;">"</span>Omitting … <span style="color: #949494;">"</span>Pass use = \…</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">20</span> absolute_path_in_script    warning  reprodu… Hard… <span style="color: #949494;">"</span>Machine-s… <span style="color: #949494;">"</span>Use project-…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span> unseeded_randomness        error    reprodu… Unse… Random num… <span style="color: #949494;">"</span>Call set.see…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span> unsafe_parallel_rng        error    paralle… Unsa… Parallel e… <span style="color: #949494;">"</span>Use RNGkind(…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span> duplicate_parallel_seed    error    paralle… Cons… Resetting … <span style="color: #949494;">"</span>Seed once be…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span> preprocessing_before_split error    data_le… Feat… Scaling, P… <span style="color: #949494;">"</span>Split the da…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span> in_sample_prediction_eval  warning  data_le… Pred… Evaluating… <span style="color: #949494;">"</span>Evaluate pre…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span> uncentered_mlm_interaction warning  modeling Unce… Raw uncent… <span style="color: #949494;">"</span>Apply cluste…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span> silent_listwise_mismatch   warning  modeling Pote… Comparing … <span style="color: #949494;">"</span>Filter to co…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span> silent_factor_drop         warning  modeling Sile… Coercing f… <span style="color: #949494;">"</span>Use as.numer…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span> silent_na_coercion         warning  modeling Unch… Coercing c… <span style="color: #949494;">"</span>Verify coerc…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span> unverified_merge_cardinal… warning  modeling Unve… Calling me… <span style="color: #949494;">"</span>Pass relatio…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 14 more rows</span></span>
 <span class="r-in"><span><span class="fu">list_stat_rules</span><span class="op">(</span>severity <span class="op">=</span> <span class="st">"error"</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 4 × 6</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 5 × 6</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   id                         severity category  title description recommendation</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                      <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>         </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> unseeded_randomness        error    reproduc… Unse… Random num… <span style="color: #949494;">"</span>Call set.see…</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span> unsafe_parallel_rng        error    parallel… Unsa… Parallel e… <span style="color: #949494;">"</span>Use RNGkind(…</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">3</span> duplicate_parallel_seed    error    parallel… Cons… Resetting … <span style="color: #949494;">"</span>Seed once be…</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">4</span> preprocessing_before_split error    data_lea… Feat… Scaling, P… <span style="color: #949494;">"</span>Split the da…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">5</span> equality_with_na           error    hygiene   Dire… Comparing … <span style="color: #949494;">"</span>Replace x ==…</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

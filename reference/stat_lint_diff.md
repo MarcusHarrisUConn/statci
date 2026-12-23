@@ -110,6 +110,6 @@ diff_u <- paste(
 # Line 1 (legacy unseeded rnorm) is untouched and ignored; only line 3 is flagged!
 res <- stat_lint_diff(path = tmp, diff_text = diff_u)
 res
-#> [PASS] statci lint: 0 file(s), 20 rule(s) | 0 error(s), 0 warning(s), 0 info
+#> [PASS] statci lint: 0 file(s), 24 rule(s) | 0 error(s), 0 warning(s), 0 info
 unlink(tmp, recursive = TRUE)
 ```

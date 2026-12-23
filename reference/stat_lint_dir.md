@@ -59,6 +59,6 @@ tmp <- tempfile("statci_dir_")
 dir.create(tmp)
 writeLines("set.seed(1)\nx <- rnorm(10)", file.path(tmp, "ok.R"))
 stat_lint_dir(tmp)
-#> [PASS] statci lint: 1 file(s), 20 rule(s) | 0 error(s), 0 warning(s), 0 info
+#> [PASS] statci lint: 1 file(s), 24 rule(s) | 0 error(s), 0 warning(s), 0 info
 unlink(tmp, recursive = TRUE)
 ```

@@ -9,7 +9,7 @@ tests, and programmatic checks."><meta property="og:image" content="https://marc
 
     <a class="navbar-brand me-2" href="../index.html">statci</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.7.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -98,9 +98,9 @@ chunks. Default <code>FALSE</code>.</p></dd>
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu">stat_lint_text</span><span class="op">(</span><span class="st">"set.seed(123)\nx &lt;- rnorm(100)\n"</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">[PASS]</span> <span style="font-weight: bold;">statci lint</span>: 1 file(s), 20 rule(s) | 0 error(s), 0 warning(s), 0 info</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">[PASS]</span> <span style="font-weight: bold;">statci lint</span>: 1 file(s), 24 rule(s) | 0 error(s), 0 warning(s), 0 info</span>
 <span class="r-in"><span><span class="fu">stat_lint_text</span><span class="op">(</span><span class="st">"x &lt;- rnorm(100)\n"</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #BB0000;">[FAIL]</span> <span style="font-weight: bold;">statci lint</span>: 1 file(s), 20 rule(s) | 1 error(s), 0 warning(s), 0 info</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #BB0000;">[FAIL]</span> <span style="font-weight: bold;">statci lint</span>: 1 file(s), 24 rule(s) | 1 error(s), 0 warning(s), 0 info</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #BB0000;">ERROR</span> &lt;text:r&gt;:1:6 (unseeded_randomness): Stochastic call `rnorm()` invoked</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> without a preceding `set.seed()` or `withr::with_seed()` call.</span>
 </code></pre></div>

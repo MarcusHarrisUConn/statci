@@ -49,9 +49,9 @@ An S3 object of class `"statci_lint"`.
 
 ``` r
 stat_lint_text("set.seed(123)\nx <- rnorm(100)\n")
-#> [PASS] statci lint: 1 file(s), 20 rule(s) | 0 error(s), 0 warning(s), 0 info
+#> [PASS] statci lint: 1 file(s), 24 rule(s) | 0 error(s), 0 warning(s), 0 info
 stat_lint_text("x <- rnorm(100)\n")
-#> [FAIL] statci lint: 1 file(s), 20 rule(s) | 1 error(s), 0 warning(s), 0 info
+#> [FAIL] statci lint: 1 file(s), 24 rule(s) | 1 error(s), 0 warning(s), 0 info
 #> ERROR <text:r>:1:6 (unseeded_randomness): Stochastic call `rnorm()` invoked
 #> without a preceding `set.seed()` or `withr::with_seed()` call.
 ```

@@ -23,7 +23,7 @@ intervals), which works even for untagged claims or when models = NULL."><meta p
 
     <a class="navbar-brand me-2" href="../index.html">statci</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.7.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -148,7 +148,7 @@ vs <code>b</code> and <code>SE</code>) on every claim group and table row.</p></
 <span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"Weight predicted MPG (b = "</span>, <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span><span class="op">[</span><span class="st">"wt"</span><span class="op">]</span>, <span class="fl">2</span><span class="op">)</span>, <span class="st">", N = "</span>, <span class="fu"><a href="https://rdrr.io/r/stats/nobs.html" class="external-link">nobs</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span>, <span class="st">")."</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">)</span>, <span class="va">tmp</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">audit_manuscript</span><span class="op">(</span><span class="va">tmp</span>, models <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>fit <span class="op">=</span> <span class="va">fit</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">[PASS]</span> <span style="font-weight: bold;">statci Manuscript Audit</span> (file1adaa9d4610.qmd): 2 claim(s) | 2 pass, 0</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">[PASS]</span> <span style="font-weight: bold;">statci Manuscript Audit</span> (file1be07770ddfc.qmd): 2 claim(s) | 2 pass, 0</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> warn, 0 fail</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/unlink.html" class="external-link">unlink</a></span><span class="op">(</span><span class="va">tmp</span><span class="op">)</span></span></span>
 </code></pre></div>

@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">statci</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.7.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -46,7 +46,7 @@
     <div class="section level2">
       <h2 id="ast-statistical-linter-pr-diff-linting-sarif-export">AST Statistical Linter, PR Diff Linting &amp; SARIF Export<a class="anchor" aria-label="anchor" href="#ast-statistical-linter-pr-diff-linting-sarif-export"></a></h2>
 
-      <div class="section-desc"><p>Parse R scripts and Quarto/RMarkdown chunks into XML abstract syntax trees, evaluate 20 built-in statistical lint rules or custom rules, incrementally lint Git pull-request diffs, and export SARIF 2.1.0 JSON for GitHub Code Scanning.</p></div>
+      <div class="section-desc"><p>Parse R scripts and Quarto/RMarkdown chunks into XML abstract syntax trees, evaluate 24 built-in statistical lint rules or custom rules, incrementally lint Git pull-request diffs, and export SARIF 2.1.0 JSON for GitHub Code Scanning.</p></div>
 
       <dl></dl></div><div class="section level2">
 
@@ -248,9 +248,9 @@
         </dt>
         <dd>Plot a two-panel publication-ready specification curve and decision matrix</dd>
       </dl></div><div class="section level2">
-      <h2 id="project-orchestration-reports-github-actions">Project Orchestration, Reports &amp; GitHub Actions<a class="anchor" aria-label="anchor" href="#project-orchestration-reports-github-actions"></a></h2>
+      <h2 id="project-orchestration-reports-ci-hooks-shiny-workbench">Project Orchestration, Reports, CI Hooks &amp; Shiny Workbench<a class="anchor" aria-label="anchor" href="#project-orchestration-reports-ci-hooks-shiny-workbench"></a></h2>
 
-      <div class="section-desc"><p>Drive full project verification from .statci.yml, render standalone HTML, Markdown, and JSON audit dashboards, enforce CI gates, and generate hardened GitHub Actions workflows.</p></div>
+      <div class="section-desc"><p>Drive full project verification from .statci.yml, render standalone HTML, Markdown, and JSON audit dashboards, generate CI status badges, install Git pre-commit hooks, emit hardened GitHub Actions workflows, and launch the interactive bslib/Shiny verification workbench.</p></div>
 
       <dl></dl></div><div class="section level2">
 
@@ -294,10 +294,38 @@
 
         <dt>
 
+          <code><a href="statci_badge.html">statci_badge()</a></code>
+
+        </dt>
+        <dd>Generate a CI status badge for a <code>statci</code> verification report</dd>
+
+        <dt>
+
+          <code><a href="use_statci_precommit.html">use_statci_precommit()</a></code>
+
+        </dt>
+        <dd>Install a Git pre-commit hook running <code><a href="../reference/stat_lint_diff.html">statci::stat_lint_diff()</a></code></dd>
+
+        <dt>
+
           <code><a href="use_statci_github_action.html">use_statci_github_action()</a></code>
 
         </dt>
         <dd>Generate a GitHub Actions workflow for automated <code>statci</code> verification</dd>
+
+        <dt>
+
+          <code><a href="statci_app.html">statci_app()</a></code>
+
+        </dt>
+        <dd>Build the interactive <code>statci</code> Shiny workbench application</dd>
+
+        <dt>
+
+          <code><a href="run_statci_app.html">run_statci_app()</a></code>
+
+        </dt>
+        <dd>Launch the interactive <code>statci</code> Shiny workbench</dd>
       </dl></div><div class="section level2">
       <h2 id="package-overview-re-exports">Package Overview &amp; Re-exports<a class="anchor" aria-label="anchor" href="#package-overview-re-exports"></a></h2>
 

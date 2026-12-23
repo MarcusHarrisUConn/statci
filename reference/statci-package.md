@@ -31,13 +31,17 @@ manuscripts.
   [`audit_sensitivity()`](https://marcusharrisphd.com/statci/reference/audit_sensitivity.md),
   [`audit_multiverse()`](https://marcusharrisphd.com/statci/reference/audit_multiverse.md).
 
-- **Orchestration, Reports & GitHub Actions**:
+- **Orchestration, Reports, Badges, Pre-Commit & Shiny Workbench**:
   [`read_statci_config()`](https://marcusharrisphd.com/statci/reference/read_statci_config.md),
   [`statci_audit_project()`](https://marcusharrisphd.com/statci/reference/statci_audit_project.md),
   [`statci_report()`](https://marcusharrisphd.com/statci/reference/statci_report.md),
   [`render_statci_report()`](https://marcusharrisphd.com/statci/reference/render_statci_report.md),
   [`statci_check_gate()`](https://marcusharrisphd.com/statci/reference/statci_check_gate.md),
-  [`use_statci_github_action()`](https://marcusharrisphd.com/statci/reference/use_statci_github_action.md).
+  [`use_statci_github_action()`](https://marcusharrisphd.com/statci/reference/use_statci_github_action.md),
+  [`use_statci_precommit()`](https://marcusharrisphd.com/statci/reference/use_statci_precommit.md),
+  [`statci_badge()`](https://marcusharrisphd.com/statci/reference/statci_badge.md),
+  [`statci_app()`](https://marcusharrisphd.com/statci/reference/statci_app.md),
+  [`run_statci_app()`](https://marcusharrisphd.com/statci/reference/run_statci_app.md).
 
 ## See also
 

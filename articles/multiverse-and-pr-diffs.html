@@ -28,7 +28,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">statci</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.7.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -92,14 +92,14 @@ focal effect may depend heavily on seemingly arbitrary researcher
 degrees of freedom, such as outlier trimming rules, covariate sets,
 missing-data handling, or predictor transformations.</li>
 <li>
-<strong>Legacy repository adoption</strong>: Adding a strict 20-rule
+<strong>Legacy repository adoption</strong>: Adding a strict 24-rule
 statistical linter to a multi-year research repository can flood pull
 requests with hundreds of untouched legacy findings unless linting is
 scoped incrementally to changed lines.</li>
 </ol>
 <p>This vignette demonstrates how <code>statci</code> solves both
 problems with <code><a href="../reference/audit_multiverse.html">audit_multiverse()</a></code>,
-<code><a href="../reference/stat_lint_diff.html">stat_lint_diff()</a></code>, and its 20 built-in AST statistical lint
+<code><a href="../reference/stat_lint_diff.html">stat_lint_diff()</a></code>, and its 24 built-in AST statistical lint
 rules.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://marcusharrisphd.com/statci/">statci</a></span><span class="op">)</span></span></code></pre></div>
@@ -287,7 +287,7 @@ diff string directly via <code>diff_text</code>:</p>
 <span></span>
 <span><span class="va">diff_res</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/stat_lint_diff.html">stat_lint_diff</a></span><span class="op">(</span>path <span class="op">=</span> <span class="va">tmp_dir</span>, diff_text <span class="op">=</span> <span class="va">pr_diff</span><span class="op">)</span></span>
 <span><span class="va">diff_res</span></span>
-<span><span class="co">#&gt; <span style="color: #BBBB00;">[WARN]</span> <span style="font-weight: bold;">statci lint</span>: 1 file(s), 20 rule(s) | 0 error(s), 1 warning(s), 0 info</span></span>
+<span><span class="co">#&gt; <span style="color: #BBBB00;">[WARN]</span> <span style="font-weight: bold;">statci lint</span>: 1 file(s), 24 rule(s) | 0 error(s), 1 warning(s), 0 info</span></span>
 <span><span class="co">#&gt; <span style="color: #BBBB00;">WARN </span> legacy-pipeline.R:4:13 (equality_on_float): Exact floating-point</span></span>
 <span><span class="co">#&gt; comparison (`==`) on `mean(fresh_draw)==0.5`. Use `isTRUE(all.equal(...))` or</span></span>
 <span><span class="co">#&gt; `abs(a - b) &lt; tol` instead.</span></span>
@@ -327,7 +327,7 @@ confining all diff paths inside <code>path</code>:</p>
 <div class="section level2">
 <h2 id="silent-data-integrity-ast-rules-20-built-in-rules">3. Silent Data-Integrity AST Rules (20 Built-In Rules)<a class="anchor" aria-label="anchor" href="#silent-data-integrity-ast-rules-20-built-in-rules"></a>
 </h2>
-<p><code>statci</code> ships <strong>20 built-in AST lint
+<p><code>statci</code> ships <strong>24 built-in AST lint
 rules</strong>. Three high-impact data-integrity rules catch silent
 statistical bugs that never raise R errors:</p>
 <ol style="list-style-type: decimal">
@@ -381,7 +381,7 @@ inspection (<code><a href="https://rdrr.io/r/base/NA.html" class="external-link"
 <span><span class="co">#&gt; missingness check or report in scope.</span></span></code></pre></div>
 <p>Once you explicitly guard join cardinality, preserve matrix
 dimensions with <code>drop = FALSE</code>, and audit missingness before
-summarizing, all 20 built-in rules pass cleanly:</p>
+summarizing, all 24 built-in rules pass cleanly:</p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">guarded_code</span> <span class="op">&lt;-</span> <span class="st">'</span></span>
 <span><span class="st">set.seed(2026)</span></span>
@@ -394,7 +394,7 @@ summarizing, all 20 built-in rules pass cleanly:</p>
 <span><span class="st">'</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/stat_lint_text.html">stat_lint_text</a></span><span class="op">(</span><span class="va">guarded_code</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">[PASS]</span> <span style="font-weight: bold;">statci lint</span>: 1 file(s), 20 rule(s) | 0 error(s), 0 warning(s), 0 info</span></span></code></pre></div>
+<span><span class="co">#&gt; <span style="color: #00BB00;">[PASS]</span> <span style="font-weight: bold;">statci lint</span>: 1 file(s), 24 rule(s) | 0 error(s), 0 warning(s), 0 info</span></span></code></pre></div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

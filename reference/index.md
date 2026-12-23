@@ -3,7 +3,7 @@
 ## AST Statistical Linter, PR Diff Linting & SARIF Export
 
 Parse R scripts and Quarto/RMarkdown chunks into XML abstract syntax
-trees, evaluate 20 built-in statistical lint rules or custom rules,
+trees, evaluate 24 built-in statistical lint rules or custom rules,
 incrementally lint Git pull-request diffs, and export SARIF 2.1.0 JSON
 for GitHub Code Scanning.
 
@@ -101,11 +101,12 @@ multiverse specification curves.
   : Plot a two-panel publication-ready specification curve and decision
   matrix
 
-## Project Orchestration, Reports & GitHub Actions
+## Project Orchestration, Reports, CI Hooks & Shiny Workbench
 
 Drive full project verification from .statci.yml, render standalone
-HTML, Markdown, and JSON audit dashboards, enforce CI gates, and
-generate hardened GitHub Actions workflows.
+HTML, Markdown, and JSON audit dashboards, generate CI status badges,
+install Git pre-commit hooks, emit hardened GitHub Actions workflows,
+and launch the interactive bslib/Shiny verification workbench.
 
 - [`read_statci_config()`](https://marcusharrisphd.com/statci/reference/read_statci_config.md)
   :
@@ -133,10 +134,31 @@ generate hardened GitHub Actions workflows.
 
   Enforce CI quality gates on a `statci_report`
 
+- [`statci_badge()`](https://marcusharrisphd.com/statci/reference/statci_badge.md)
+  :
+
+  Generate a CI status badge for a `statci` verification report
+
+- [`use_statci_precommit()`](https://marcusharrisphd.com/statci/reference/use_statci_precommit.md)
+  :
+
+  Install a Git pre-commit hook running
+  [`statci::stat_lint_diff()`](https://marcusharrisphd.com/statci/reference/stat_lint_diff.md)
+
 - [`use_statci_github_action()`](https://marcusharrisphd.com/statci/reference/use_statci_github_action.md)
   :
 
   Generate a GitHub Actions workflow for automated `statci` verification
+
+- [`statci_app()`](https://marcusharrisphd.com/statci/reference/statci_app.md)
+  :
+
+  Build the interactive `statci` Shiny workbench application
+
+- [`run_statci_app()`](https://marcusharrisphd.com/statci/reference/run_statci_app.md)
+  :
+
+  Launch the interactive `statci` Shiny workbench
 
 ## Package Overview & Re-exports
 
