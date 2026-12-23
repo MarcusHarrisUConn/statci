@@ -46,7 +46,7 @@ writeLines("x <- rnorm(100)", tmp)
 res <- stat_lint(tmp)
 res
 #> [FAIL] statci lint: 1 file(s), 24 rule(s) | 1 error(s), 0 warning(s), 0 info
-#> ERROR file1be047083982.R:1:6 (unseeded_randomness): Stochastic call `rnorm()`
+#> ERROR file1ba62db17419.R:1:6 (unseeded_randomness): Stochastic call `rnorm()`
 #> invoked without a preceding `set.seed()` or `withr::with_seed()` call.
 unlink(tmp)
 ```

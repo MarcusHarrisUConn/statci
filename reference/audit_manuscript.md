@@ -99,7 +99,7 @@ writeLines(c(
   paste0("Weight predicted MPG (b = ", round(coef(fit)["wt"], 2), ", N = ", nobs(fit), ").")
 ), tmp)
 audit_manuscript(tmp, models = list(fit = fit))
-#> [PASS] statci Manuscript Audit (file1be07770ddfc.qmd): 2 claim(s) | 2 pass, 0
+#> [PASS] statci Manuscript Audit (file1ba663358c77.qmd): 2 claim(s) | 2 pass, 0
 #> warn, 0 fail
 unlink(tmp)
 ```
