@@ -240,7 +240,8 @@ statci_app_kpi_card <- function(label, value, tone = c("neutral", "pass", "warn"
 statci_app_css <- function() {
   paste(
     "html, body { max-width: 100%; overflow-x: hidden; }",
-    ".navbar-brand { font-weight: 700; letter-spacing: -0.01em; }",
+    ".navbar-brand { font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; }",
+    ".navbar .nav-link { white-space: nowrap; }",
     ".statci-hero {",
     "  background: linear-gradient(120deg, #9f1239 0%, #e76f51 55%, #0d9488 100%);",
     "  color: #ffffff; border-radius: 14px; padding: 20px 24px; margin-bottom: 18px;",
@@ -254,8 +255,8 @@ statci_app_css <- function() {
     "  padding: 3px 12px; font-size: 0.78rem; font-weight: 600; margin-bottom: 8px;",
     "}",
     ".statci-kpi-grid {",
-    "  display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));",
-    "  gap: 12px; margin-bottom: 16px;",
+    "  display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));",
+    "  gap: 10px; margin-bottom: 16px;",
     "}",
     ".statci-kpi {",
     "  border-radius: 10px; padding: 12px 14px; border: 1px solid #e2e8f0;",
@@ -285,6 +286,10 @@ statci_app_css <- function() {
     "}",
     "[data-bs-theme='dark'] .card { background-color: #111827; border-color: #334155; }",
     "[data-bs-theme='dark'] textarea.form-control { background-color: #0f172a; color: #f1f5f9; border-color: #334155; }",
+    "[data-bs-theme='dark'] .btn-outline-secondary, [data-bs-theme='dark'] .btn-outline-dark { color: #e2e8f0; border-color: #94a3b8; }",
+    "[data-bs-theme='dark'] .btn-outline-secondary:hover, [data-bs-theme='dark'] .btn-outline-dark:hover { background-color: #334155; color: #ffffff; border-color: #cbd5e1; }",
+    "[data-bs-theme='dark'] .btn-outline-primary { color: #fda4af; border-color: #fb7185; }",
+    "[data-bs-theme='dark'] .btn-outline-primary:hover { background-color: #e76f51; color: #ffffff; border-color: #e76f51; }",
     sep = "\n"
   )
 }
@@ -388,7 +393,7 @@ statci_app_ui <- function() {
             fill = FALSE,
             shiny::selectInput(
               "ms_model_choice",
-              "Reference Fitted Model (`primary`)",
+              shiny::tagList("Reference Fitted Model (", shiny::tags$code("primary"), ")"),
               choices = c(
                 "mtcars: lm(mpg ~ wt)" = "mtcars_wt",
                 "mtcars: lm(mpg ~ wt + hp)" = "mtcars_wthp",
@@ -443,7 +448,7 @@ statci_app_ui <- function() {
         fill = FALSE,
         bslib::card(
           fill = FALSE,
-          bslib::card_header("Analytical Decision Forks (`mtcars`)"),
+          bslib::card_header(shiny::tagList("Analytical Decision Forks (", shiny::tags$code("mtcars"), ")")),
           bslib::card_body(
             fill = FALSE,
             shiny::checkboxGroupInput(
@@ -479,7 +484,7 @@ statci_app_ui <- function() {
           fill = FALSE,
           bslib::card_header(
             shiny::div(
-              class = "d-flex justify-content-between align-items-center",
+              class = "d-flex flex-wrap justify-content-between align-items-center gap-2",
               shiny::span("Specification Curve & Fork Variance Decomposition"),
               shiny::uiOutput("mv_badge_ui")
             )
@@ -533,7 +538,7 @@ statci_app_ui <- function() {
             shiny::selectInput(
               "gha_fail_on",
               "CI Gate Failure Threshold",
-              choices = c("Fail on errors only (`fail`)" = "fail", "Fail on warnings or errors (`warn`)" = "warn"),
+              choices = c("Fail on errors only (fail)" = "fail", "Fail on warnings or errors (warn)" = "warn"),
               selected = "fail"
             ),
             shiny::downloadButton("download_gha_yaml", "Download statci.yaml", class = "btn-outline-primary mb-2"),
